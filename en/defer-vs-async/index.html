@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1 minimum-scale=1, maximum-scale=5"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><title>Defer vs Async - Junior to Expert</title><meta name="description" content="How async and defer scripts work, when to use them, and how they impact page performance?"><link rel="canonical" href="/en/defer-vs-async/"><meta property="og:locale" content="en_US"><meta property="og:type" content="article"><meta property="og:title" content="Defer vs Async - Junior to Expert"><meta property="og:description" content="How async and defer scripts work, when to use them, and how they impact page performance?"><meta property="og:url" content="/en/defer-vs-async/"><meta property="og:site_name" content="Junior to Expert"><meta property="article:published_time" content="2026-08-11T01:31:48+00:00"><meta property="article:modified_time" content="2026-08-14T11:26:57+00:00"><meta property="og:image" content="/wp-content/uploads/defer-and-async.webp"><meta property="og:image:width" content="1717"><meta property="og:image:height" content="916"><meta property="og:image:type" content="image/webp"><meta name="author" content="jte"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Defer vs Async - Junior to Expert"><meta name="twitter:description" content="How async and defer scripts work, when to use them, and how they impact page performance?"><meta name="twitter:image" content="/wp-content/uploads/defer-and-async.webp"> <script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Article","@id":"\/en\/defer-vs-async\/#article","isPartOf":{"@id":"\/en\/defer-vs-async\/"},"author":{"name":"jte","@id":"\/en\/#\/schema\/person\/43235041e48b14b064148078101fbd3f"},"headline":"Defer vs Async","datePublished":"2026-08-11T01:31:48+00:00","dateModified":"2026-08-14T11:26:57+00:00","mainEntityOfPage":{"@id":"\/en\/defer-vs-async\/"},"wordCount":691,"commentCount":0,"publisher":{"@id":"\/en\/#organization"},"image":{"@id":"\/en\/defer-vs-async\/#primaryimage"},"thumbnailUrl":"\/wp-content\/uploads\/defer-and-async.webp","articleSection":["SEO - Search Engine Optimization"],"inLanguage":"en","potentialAction":[{"@type":"CommentAction","name":"Comment","target":["\/en\/defer-vs-async\/#respond"]}]},{"@type":"WebPage","@id":"\/en\/defer-vs-async\/","url":"\/en\/defer-vs-async\/","name":"Defer vs Async - Junior to Expert","isPartOf":{"@id":"\/en\/#website"},"primaryImageOfPage":{"@id":"\/en\/defer-vs-async\/#primaryimage"},"image":{"@id":"\/en\/defer-vs-async\/#primaryimage"},"thumbnailUrl":"\/wp-content\/uploads\/defer-and-async.webp","datePublished":"2026-08-11T01:31:48+00:00","dateModified":"2026-08-14T11:26:57+00:00","description":"How async and defer scripts work, when to use them, and how they impact page performance?","breadcrumb":{"@id":"\/en\/defer-vs-async\/#breadcrumb"},"inLanguage":"en","potentialAction":[{"@type":"ReadAction","target":["\/en\/defer-vs-async\/"]}]},{"@type":"ImageObject","inLanguage":"en","@id":"\/en\/defer-vs-async\/#primaryimage","url":"\/wp-content\/uploads\/defer-and-async.webp","contentUrl":"\/wp-content\/uploads\/defer-and-async.webp","width":1717,"height":916,"caption":"Defer ans Async"},{"@type":"BreadcrumbList","@id":"\/en\/defer-vs-async\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Junior to Expert","item":"\/en\/"},{"@type":"ListItem","position":2,"name":"SEO - Search Engine Optimization","item":"\/en\/seo-search-engine-optimization-en\/"},{"@type":"ListItem","position":3,"name":"Defer vs Async"}]},{"@type":"WebSite","@id":"\/en\/#website","url":"\/en\/","name":"Junior to Expert","description":"","publisher":{"@id":"\/en\/#organization"},"inLanguage":"en"},{"@type":"Organization","@id":"\/en\/#organization","name":"Junior to Expert","url":"\/en\/","logo":{"@type":"ImageObject","inLanguage":"en","@id":"\/en\/#\/schema\/logo\/image\/","url":"\/wp-content\/uploads\/juniortoexpert.jpeg","contentUrl":"\/wp-content\/uploads\/juniortoexpert.jpeg","width":400,"height":400,"caption":"Junior to Expert"},"image":{"@id":"\/en\/#\/schema\/logo\/image\/"}},{"@type":"Person","@id":"\/en\/#\/schema\/person\/43235041e48b14b064148078101fbd3f","name":"jte","image":{"@type":"ImageObject","inLanguage":"en","@id":"https:\/\/secure.gravatar.com\/avatar\/5611f94ec360064f89640dd6677c586b0fc963cd4149e97b5f904be02990b2f1?s=96&d=mm&r=g","url":"https:\/\/secure.gravatar.com\/avatar\/5611f94ec360064f89640dd6677c586b0fc963cd4149e97b5f904be02990b2f1?s=96&d=mm&r=g","contentUrl":"https:\/\/secure.gravatar.com\/avatar\/5611f94ec360064f89640dd6677c586b0fc963cd4149e97b5f904be02990b2f1?s=96&d=mm&r=g","caption":"jte"},"url":"\/en\/author\/mertcan\/"}]}</script> <link rel="dns-prefetch" href="//www.googletagmanager.com"><link rel="dns-prefetch" href="//pagead2.googlesyndication.com"><style id="wp-img-auto-sizes-contain-inline-css">img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */</style><style id="wp-block-styles-placeholder-inline-css">:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */</style><style id="sst-inline-style-inline-css">#sst-back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background-color: #0073aa;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            line-height: 45px;
+            text-align: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease, filter 0.3s ease;
+            z-index: 9999;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        #sst-back-to-top.sst-show {
+            opacity: 1;
+            visibility: visible;
+        }
+        #sst-back-to-top:hover {
+            filter: brightness(85%);
+        }
+    
+/*# sourceURL=sst-inline-style-inline-css */</style><style id="eztoc-exclude-toggle-css-inline-css">#ez-toc-container input[type="checkbox"]:checked + nav, .ez-toc-split-section input[type="checkbox"]:checked + nav, #ez-toc-widget-container input[type="checkbox"]:checked + nav {opacity: 0;max-height: 0;border: none;display: none;}
+/*# sourceURL=eztoc-exclude-toggle-css-inline-css */</style><meta name="generator" content="Site Kit by Google 1.186.0"><meta name="google-adsense-platform-account" content="ca-host-pub-2644536267352236"><meta name="google-adsense-platform-domain" content="sitekit.withgoogle.com"> <script>( function( w, d, s, l, i ) {
+				w[l] = w[l] || [];
+				w[l].push( {'gtm.start': new Date().getTime(), event: 'gtm.js'} );
+				var f = d.getElementsByTagName( s )[0],
+					j = d.createElement( s ), dl = l != 'dataLayer' ? '&l=' + l : '';
+				j.async = true;
+				j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+				f.parentNode.insertBefore( j, f );
+			} )( window, document, 'script', 'dataLayer', 'GTM-PDS64P5' );</script>  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5581015881313741&host=ca-host-pub-2644536267352236"></script> <link rel="icon" href="/wp-content/uploads/2021/01/juniortoexpert.svg" sizes="32x32"><link rel="icon" href="/wp-content/uploads/2021/01/juniortoexpert.svg" sizes="192x192"><link rel="apple-touch-icon" href="/wp-content/uploads/2021/01/juniortoexpert.svg"><meta name="msapplication-TileImage" content="/wp-content/uploads/2021/01/juniortoexpert.svg"><style>*, ::after, ::before { box-sizing: border-box; } 
+			@font-face{  font-display: swap;  } 
+			:root { --bs-blue: #0d6efd; --bs-indigo: #6610f2; --bs-purple: #6f42c1; --bs-pink: #d63384; --bs-red: #dc3545; --bs-orange: #fd7e14; --bs-yellow: #ffc107; --bs-green: #198754; --bs-teal: #20c997; --bs-cyan: #0dcaf0; --bs-white: #fff; --bs-gray: #6c757d; --bs-gray-dark: #343a40; --bs-primary: #0d6efd; --bs-secondary: #6c757d; --bs-success: #198754; --bs-info: #0dcaf0; --bs-warning: #ffc107; --bs-danger: #dc3545; --bs-light: #f8f9fa; --bs-dark: #212529; --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; --bs-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; --bs-gradient: linear-gradient( 180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0) ); } html { color: #707070; line-height: 1.4; } 
+			html {scroll-behavior: smooth;}
+			body { margin: 0; padding: 0; font-family: var(--bs-font-sans-serif); font-size: 1rem; font-weight: 400; color: #212529; background-color: #fff; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; } 
+			a { text-decoration: none; color: #000; word-break: break-word; } 
+			p { font-size: 16px; } 
+			ul { padding: 0; margin: 0; } 
+			ul li { list-style: none; } 
+			figure {margin: .75rem 0;} 
+			img { max-width: 100%; height: auto; } 
+			input { outline: 0; } 
+			p a { color: #2659fa !important; word-break: break-word; } 
+			code { word-break: break-word; background-color: #f6f6f6; } 
+			.category-container{ padding: 1rem; } 
+			.date {margin: auto 0 auto auto;} 
+			#category-content, .last-shared { padding: 1rem;} 
+			.last-shared-item {display: block; font-size: 14px; margin-bottom: 20px;}
+			#category-content iframe{ width: 100%; height: 400px; }
+			#category-content a{color: #2659fa !important; text-decoration: underline;} 
+			#category-content ul { padding-left: 1.5rem; } 
+			#category-content ul li { list-style: disc; margin: 0.75rem 0; } 
+			.img-border {display: inline-block; border: 1px solid lightgray;} 
+			@media (min-width: 576px) { .container { max-width: 540px; } } 
+			@media (min-width: 768px) { 
+				.container { max-width: 830px; } 
+				#category-content { padding: 0 1rem; } 
+				h1 { font-size: 35px; } 
+				h2 { font-size: 30px; } 
+				h3 { font-size: 25px; } } 
+			@media (min-width: 992px) { .container, .container-lg, .container-md, .container-sm { max-width: 980px; } }
+			@media (min-width: 1200px) { .container, .container-lg, .container-md, .container-sm, .container-xl { max-width: 1180px; } }	
+			.container, .container-cstm, .container-fluid, .container-lg, .container-md, .container-sm, .container-xl { width: 100%; margin-right: auto; margin-left: auto; }	
+			.row { display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; } 
+			.col-4, .col-6, .col-8, .col-12, .col-md-3, .col-md-6, .col-md-9, .col-md-4,.col-md-8 { position: relative; width: 100%; } 
+			.col-4 { -ms-flex: 0 0 33.333333%; flex: 0 0 33.333333%; max-width: 33.333333%; } 
+			.col-6 { -ms-flex: 0 0 50%; flex: 0 0 50%; max-width: 50%; } 
+			.col-8 { -ms-flex: 0 0 66.666667%; flex: 0 0 66.666667%; max-width: 66.666667%; } 
+			.col-12 { -ms-flex: 0 0 100%; flex: 0 0 100%; max-width: 100%; } 
+			.icon-home { width: 24px; height: 24px; position: relative; overflow: hidden; margin: 0 5px 0 0; } 
+			.icon-home .home-chimney { 
+				width: 12%; 
+				height: 18%; 
+				position: absolute; 
+				left: 20%; 
+				top: 21%; 
+				background-color: #000; 
+				border-bottom-left-radius: 10%; 
+				border-bottom-right-radius: 10%; } 
+			.icon-home .home-roof-container { 
+				width: 60%; 
+				height: 60%; 
+				position: absolute; 
+				left: 50%; 
+				margin-left: -30%; 
+				top: 20%; -webkit-transform: rotate(45deg); -moz-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); overflow: hidden; } 
+			@media (min-width: 768px) { 
+				.col-md-3 { -ms-flex: 0 0 25%; flex: 0 0 25%; max-width: 25%; } 
+				.col-md-4 { -ms-flex: 0 0 33.333333%; flex: 0 0 33.333333%; max-width: 33.333333%; }
+				.col-md-6 { -ms-flex: 0 0 50%; flex: 0 0 50%; max-width: 50%; } 
+				.col-md-8 { -ms-flex: 0 0 66.666667%; flex: 0 0 66.666667%; max-width: 66.666667%; } 
+				.col-md-9 { -ms-flex: 0 0 75%; flex: 0 0 75%; max-width: 75%; } 
+			} 
+			.mt1 { margin-top: 1rem !important; } 
+			.mb1 { margin-bottom: 1rem !important; }
+			.p-0-5 { padding: .5rem; }
+			.single-content ul { padding-left: 1.5rem; } 
+			.single-content li { list-style: disc; margin: 0.75rem 0; } 
+			.breadcrumbs { background-color: 
+				#f5f5f5; padding: .75rem 1rem; border-radius: 4px; } 
+			#category-content .breadcrumbs a { color: #000 !important; text-decoration: none; } 
+			#breadcrumb-home {display: none;} 
+			
+			.sidebar h5 { margin-top: 0; font-weight: 600 !important; } 
+			@media (min-width: 1000px) { .category-container { width: 1200px; margin: 0 auto; } } 
+			@media (min-width: 1400px) { .category-container { width: 1400px; margin: 0 auto; } } 
+			@media (max-width: 768px) { .container { padding: 0 1rem; } 
+				#category-content { order: 1; padding: 0 !important; } 
+				.date {font-size: 13px;} 
+				#category-content iframe {height: 200px; } 
+				#page-sidebar { order:2 } 
+				h1 { font-size: 22px; margin: 0; } 
+				h2 { font-size: 20px; } 
+				h3 { font-size: 18px; } 
+				h4 { font-size: 16px; } }</style></head><body><style>button { border: none; cursor: pointer; background: 0 0; outline: 0 } 
+		#top-navbar {position: relative; box-shadow: 0px 8px 20px -9px #ccc;} 
+		.visible { visibility: visible !important; display: block !important; opacity: 1 !important; } 
+		#menu-toggle {display: none} #menu-list { display: flex; justify-content: center } 
+		.menu-item {padding: 15px 0; position: relative} 
+		.menu-item-link { padding: 3px 8px; color: #000; font-size: 15px; font-weight: 500; } 
+		.sub-menu { display: none; background-color: #fff; z-index: 9; } 
+		#search-btn-container { position: absolute; right: 30px; margin-top: 11px; width: 100% } 
+		#search-btn { position: relative; display: inline-block; width: 100% } #search-btn::placeholder { opacity: 0 !important; } 
+		#search { width: 25px; height: 25px; border: 2px solid #000; border-radius: 35px; float: right; transition: 1s; background-color: #fff; transform-origin: right } 
+		#search::placeholder {color: #fff;} 
+		#search-btn div { position: absolute; width: 15px; height: 3px; background-color: #000; transform: rotate(40deg); right: -10px; bottom: -1px } 
+		#search:focus { width: 100%; height: 25px; transition: 1s; outline: 0 !important; padding: 0 8px; color: #000; } 
+		#search:focus::placeholder { opacity: 1; color: #000; } 
+		#logo-container { display: flex; -ms-flex: 0 0 16.666667%; flex: 0 0 16.666667%; max-width: 16.666667%; } 
+		#logo { width: 100px; display: block } 
+		#page-guideline {box-shadow: none !important;} 
+		#last-shared-title {display: block; font-size: 20px; font-weight: bold; margin-bottom: 15px;}
+		@media(min-width:768px) { 
+			#menu { 
+				position: relative; 
+				width: 100%; 
+				-ms-flex: 0 0 66.666667%; 
+				flex: 0 0 66.666667%; 
+				max-width: 66.666667% } 
+			.menu-item:hover 
+			.sub-menu { display: block; position: absolute; left: 0; padding: 15px 0; width: 250px; border: 1px solid lightgray; border-top: none; margin-top: 10px; } 
+			.sub-menu li {padding: 3px 10px;} 
+			#search-container { position: relative; width: 100%; -ms-flex: 0 0 16.666667%; flex: 0 0 16.666667%; max-width: 16.666667% } } 
+		@media(max-width:768px) { 
+			#top-navbar {padding-bottom: 10px;}
+			#menu {order: 3;} 
+			.menu-item:hover .sub-menu {display: block;} 
+			#search-container {order: 2} 
+			#logo-container {margin-top: 5px;} 
+			.sub-menu .menu-item { border-right: none; border-left: none; border-bottom: none; padding-bottom: 0; } 
+			.sub-menu .menu-item:last-child {margin-bottom: 0;}
+			#menu, #search-container { 
+				visibility: hidden; 
+				display: none; 
+				transition: visibility 0.3s linear, opacity 0.3s linear; 
+				opacity: 0; 
+				-ms-flex: 0 0 100%; 
+				flex: 0 0 100%; 
+				max-width: 100% } 
+			#menu-toggle { display: flex; justify-content: flex-end; position: absolute; right: 5px; top: 15px; } 
+			.toggle-menu-btn { height: 30px; width: 45px; right: 0; padding: 0 5px; } 
+			.second-menu-line { 
+				height: 4px; 
+				width: 30px; 
+				background-color: #000; 
+				border-radius: 20px; 
+				position: absolute;
+				left: 0; 
+				-webkit-transform: rotate(0); -moz-transform: rotate(0); -o-transform: rotate(0); transform: rotate(0); 
+				-webkit-transition: .25s ease-in-out;
+				-moz-transition: .25s ease-in-out;
+				-o-transition: .25s ease-in-out; transition: .25s ease-in-out } 
+			.second-menu-line:nth-child(1) { 
+				top: 0; 
+				-webkit-transform-origin: left center; 
+				-moz-transform-origin: left center; 
+				-o-transform-origin: left center; transform-origin: left center }
+			.second-menu-line:nth-child(2) { 
+				top: 8px; 
+				-webkit-transform-origin: left center; 
+				-moz-transform-origin: left center;
+				-o-transform-origin: left center; 
+				transform-origin: left center } 
+			.second-menu-line:nth-child(3) { 
+				top: 16px; -webkit-transform-origin: left center; 
+				-moz-transform-origin: left center;
+				-o-transform-origin: left center; 
+				transform-origin: left center } 
+			.toggle-menu-btn.open .second-menu-line:nth-child(1) { 
+				-webkit-transform: rotate(45deg); 
+				-moz-transform: rotate(45deg); 
+				-o-transform: rotate(45deg); 
+				transform: rotate(45deg); 
+				top: -3px; left: 8px } 
+			.toggle-menu-btn.open .second-menu-line:nth-child(2) { width: 0; opacity: 0 } 
+			.toggle-menu-btn.open .second-menu-line:nth-child(3) { 
+				-webkit-transform: rotate(-45deg); 
+				-moz-transform: rotate(-45deg);
+				-o-transform: rotate(-45deg); 
+				transform: rotate(-45deg);
+				top: 18px; left: 8px } 
+			#menu-list { display: block; text-align: center; padding: 0 1rem } 
+			.menu-item {border: 1px solid #000; margin: 1rem 0;} 
+			.menu-item-link { color: #000; padding: 17px 80px; border: none } 
+			#logo {width: 90px;} 
+			#logo-container hr, #logo-container label { display: none } 
+			#search-btn-container { position: static; padding: 0 1rem } 
+			#search { width: 100%; border: none; border-bottom: 1px solid #000; border-radius: 0; background-color: #fff; } 
+			#search-btn::placeholder {opacity: 1;} 
+			#search::placeholder {color: #000;} 
+			#search:focus {color: #000; padding: 0;} 
+			#search:focus::placeholder {opacity: 1; color: #000;} 
+			#search-btn div {display: none;} }</style><style>.ad-info { display: block; margin: 10px 0; color: #808080; font-style: italic; font-size: 13px } .publish-container, .bar-row-publish-container { display: block !important; width: 100%; max-width: 100%; margin: 15px auto; padding: 10px; box-sizing: border-box; text-align: center; overflow: hidden; background-color: #fbfafa; border: 1px solid #eee } .publishins, .bar-row-publishins { box-sizing: border-box; overflow: hidden } .publishins, .bar-row-publishins { position: relative; width: 100%; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center } .publishins::before, .bar-row-publishins::before { content: "Ad Space"; color: #aaa; font-size: 14px; position: absolute; z-index: 1 } .publishins ins, .bar-row-publishins ins { width: 100%; height: 100%; position: relative; z-index: 2; background: #fbfafa; margin: 0 auto } .bar-row-publish-container { height: 150px !important } .bar-row-publishins { height: 90px !important } @media screen and (max-width: 400px) { .publish-container { height: 360px !important } .publishins { height: 255px !important } } @media screen and (min-width: 401px) { .publish-container { min-height: 385px !important } .publishins { height: 280px !important } }</style><nav id="top-navbar"><div class=""><div class="row"><div id="menu-toggle" class="">
+<button id="toggle-menu-btn" title="Menu" style="width: 45px; height: 30px; position: absolute; z-index: 2;"></button><div id="menu-toggle-box" style="position: relative;" class="toggle-menu-btn"><div class="second-menu-line"></div><div class="second-menu-line"></div><div class="second-menu-line"></div></div></div><div id="logo-container">
+<a href="/en/seo-search-engine-optimization-en/">
+<img id="logo" src="/wp-content/uploads/2021/01/juniortoexpert.svg" alt="Junior to Expert" height="100" width="73">
+</a></div><div id="menu"><ul id="menu-list" class="menu"><li class="menu-item"><a href="#" class="menu-item-link">SEO Tools</a><ul class="sub-menu"><li class="menu-item"><a href="/en/keyword-research/#keyword-research-tools" class="sub-menu-link">Keyword Research Tools</a></li><li class="menu-item"><a href="/en/backlink-checker-tools/" class="sub-menu-link">Backlink Checker Tools</a></li><li class="menu-item"><a href="/en/serp-volatility/#serp-volatility-measure-tools" class="sub-menu-link">SERP Volatility Measure Tools</a></li><li class="menu-item"><a href="/en/keyword-counter/" class="sub-menu-link">Keyword Counter</a></li><li class="menu-item"><a href="/en/structured-data-generator-json-ld/" class="sub-menu-link">Structured Data Generator</a></li></ul></li><li class="menu-item"><a href="/en/seo-glossary/" class="menu-item-link">Glossary</a></li><li class="menu-item"><a href="/en/google-updates-search-central-news/" class="menu-item-link">Google Updates</a></li><li class="menu-item"><a href="/en/seo-checklist/" class="menu-item-link">SEO Checklist</a></li><li class="menu-item"><a href="/en/chrome-extensions-for-seo/" class="menu-item-link">SEO Extensions</a></li><li class="menu-item"><a href="/en/seo-search-engine-optimization-en/" class="menu-item-link">SEO</a></li><li class="menu-item"><a href="/en/web-design/html-en/" class="menu-item-link">HTML</a></li><li class="menu-item"><a href="/en/web-design/css-en/" class="menu-item-link">CSS</a></li><li class="menu-item"><a href="/en/web-design/javascript-en/" class="menu-item-link">JS</a></li></ul></div><div id="search-container"><div id="search-btn-container"><form role="search" method="get" action="/"><div id="search-btn">
+<input type="text" id="search" class="search-field" placeholder="Search..." value="" name="s" title="Search for:"><div></div></div></form></div></div></div></div></nav><div class="category-container"><div class="row"><div id="category-content" class="col-md-9 mb2"><h1 class="entry-title">Defer vs Async</h1>
+<img width="1568" height="837" src="/wp-content/uploads/defer-and-async-1568x837.webp" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" alt="Defer ans Async" fetchpriority="high" srcset="/wp-content/uploads/defer-and-async-1568x837.webp 1568w, /wp-content/uploads/defer-and-async-300x160.webp 300w, /wp-content/uploads/defer-and-async-1024x546.webp 1024w, /wp-content/uploads/defer-and-async-150x80.webp 150w, /wp-content/uploads/defer-and-async-768x410.webp 768w, /wp-content/uploads/defer-and-async-1536x819.webp 1536w, /wp-content/uploads/defer-and-async-400x213.webp 400w, /wp-content/uploads/defer-and-async-1320x704.webp 1320w, /wp-content/uploads/defer-and-async.webp 1717w" sizes="(max-width: 1568px) 100vw, 1568px"><div style="display: flex; justify-content: space-between;font-size: 13px; font-weight: 600; padding: 10px 0; margin-top: 15px; border-top: 1px solid #d3d3d3; border-bottom: 1px solid #d3d3d3;"><div style="display: flex;">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24">
+<path d="M15 12c0 1.654-1.346 3-3 3s-3-1.346-3-3 1.346-3 3-3 3 1.346 3 3zm9-.449s-4.252 8.449-11.985 8.449c-7.18 0-12.015-8.449-12.015-8.449s4.446-7.551 12.015-7.551c7.694 0 11.985 7.551 11.985 7.551zm-7 .449c0-2.757-2.243-5-5-5s-5 2.243-5 5 2.243 5 5 5 5-2.243 5-5z"></path>
+</svg>
+<span style="margin: auto 0; margin-left: 5px;">261</span></div><div style="margin: auto 0;">11/08/2026</div></div><div class="bar-row-publish-container"><i class="ad-info">Advertisement</i><div class="bar-row-publishins"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5581015881313741" crossorigin="anonymous"></script><ins class="adsbygoogle" style="display:inline-block;width:100%;height:90px;" data-ad-client="ca-pub-5581015881313741" data-ad-slot="8560336629"></ins><script>(adsbygoogle=window.adsbygoogle || []).push({});</script></div><i class="ad-info">Continue Reading Below</i></div><style data-wp-block-html="css">@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap'); @layer theme, base, components, utilities; @layer theme { :root, :host { --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; --color-white: #fff; --spacing: 0.25rem; --container-xs: 20rem; --container-2xl: 42rem; --container-6xl: 72rem; --text-xs: 0.75rem; --text-xs--line-height: calc(1 / 0.75); --text-sm: 0.875rem; --text-sm--line-height: calc(1.25 / 0.875); --text-base: 1rem; --text-base--line-height: calc(1.5 / 1); --text-lg: 1.125rem; --text-lg--line-height: calc(1.75 / 1.125); --text-2xl: 1.5rem; --text-2xl--line-height: calc(2 / 1.5); --text-3xl: 1.875rem; --text-3xl--line-height: calc(2.25 / 1.875); --text-4xl: 2.25rem; --text-4xl--line-height: calc(2.5 / 2.25); --text-5xl: 3rem; --text-5xl--line-height: 1; --font-weight-normal: 400; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700; --tracking-tight: -0.025em; --tracking-wider: 0.05em; --leading-tight: 1.25; --leading-normal: 1.5; --leading-relaxed: 1.625; --radius-md: 0.375rem; --radius-lg: 0.5rem; --radius-xl: 0.75rem; --default-transition-duration: 150ms; --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); --default-font-family: var(--font-sans); --default-mono-font-family: var(--font-mono); } } @layer base { *, ::after, ::before, ::backdrop, ::file-selector-button { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; } html, :host { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'); font-feature-settings: var(--default-font-feature-settings, normal); font-variation-settings: var(--default-font-variation-settings, normal); -webkit-tap-highlight-color: transparent; } hr { height: 0; color: inherit; border-top-width: 1px; } abbr:where([title]) { -webkit-text-decoration: underline dotted; text-decoration: underline dotted; } h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; } a { color: inherit; -webkit-text-decoration: inherit; text-decoration: inherit; } b, strong { font-weight: bolder; } code, kbd, samp, pre { font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace); font-feature-settings: var(--default-mono-font-feature-settings, normal); font-variation-settings: var(--default-mono-font-variation-settings, normal); font-size: 1em; } small { font-size: 80%; } sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; } sub { bottom: -0.25em; } sup { top: -0.5em; } table { text-indent: 0; border-color: inherit; border-collapse: collapse; } :-moz-focusring:where(:not(iframe)) { outline: auto; } progress { vertical-align: baseline; } summary { display: list-item; } ol, ul, menu { list-style: none; } button, input, select, optgroup, textarea, ::file-selector-button { font: inherit; font-feature-settings: inherit; font-variation-settings: inherit; letter-spacing: inherit; color: inherit; border-radius: 0; background-color: transparent; opacity: 1; } :where(select:is([multiple], [size])) optgroup { font-weight: bolder; } :where(select:is([multiple], [size])) optgroup option { padding-inline-start: 20px; } ::file-selector-button { margin-inline-end: 4px; } ::placeholder { opacity: 1; } @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) { ::placeholder { color: currentcolor; @supports (color: color-mix(in lab, red, red)) { color: color-mix(in oklab, currentcolor 50%, transparent); } } } textarea { resize: vertical; } ::-webkit-search-decoration { -webkit-appearance: none; } ::-webkit-date-and-time-value { min-height: 1lh; text-align: inherit; } ::-webkit-datetime-edit { display: inline-flex; } ::-webkit-datetime-edit-fields-wrapper { padding: 0; } ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field { padding-block: 0; } ::-webkit-calendar-picker-indicator { line-height: 1; } :-moz-ui-invalid { box-shadow: none; } button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button { appearance: button; } ::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; } [hidden]:where(:not([hidden='until-found'])) { display: none !important; } } @layer utilities { .relative { position: relative; } .col-4 { grid-column: 4; } .col-8 { grid-column: 8; } .col-12 { grid-column: 12; } .mx-auto { margin-inline: auto; } .mt-0\.5 { margin-top: calc(var(--spacing) * 0.5); } .mb-1 { margin-bottom: var(--spacing); } .block { display: block; } .flex { display: flex; } .grid { display: grid; } .hidden { display: none; } .h-3 { height: calc(var(--spacing) * 3); } .h-4 { height: calc(var(--spacing) * 4); } .h-6 { height: calc(var(--spacing) * 6); } .h-8 { height: calc(var(--spacing) * 8); } .h-64 { height: calc(var(--spacing) * 64); } .min-h-screen { min-height: 100vh; } .w-2 { width: calc(var(--spacing) * 2); } .w-3 { width: calc(var(--spacing) * 3); } .w-6 { width: calc(var(--spacing) * 6); } .w-8 { width: calc(var(--spacing) * 8); } .w-full { width: 100%; } .max-w-2xl { max-width: var(--container-2xl); } .max-w-6xl { max-width: var(--container-6xl); } .max-w-xs { max-width: var(--container-xs); } .min-w-\[50px\] { min-width: 50px; } .flex-1 { flex: 1; } .shrink-0 { flex-shrink: 0; } .border-collapse { border-collapse: collapse; } .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); } .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .items-center { align-items: center; } .items-start { align-items: flex-start; } .justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .gap-1\.5 { gap: calc(var(--spacing) * 1.5); } .gap-2 { gap: calc(var(--spacing) * 2); } .gap-3 { gap: calc(var(--spacing) * 3); } .gap-4 { gap: calc(var(--spacing) * 4); } .gap-6 { gap: calc(var(--spacing) * 6); } :where(.space-y-1 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse)); margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse))); } :where(.space-y-1\.5 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse))); } :where(.space-y-2 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse))); } :where(.space-y-3 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse))); } :where(.space-y-4 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse))); } :where(.space-y-6 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse))); } :where(.space-y-16 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 16) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 16) * calc(1 - var(--tw-space-y-reverse))); } :where(.space-x-2 > :not(:last-child)) { --tw-space-x-reverse: 0; margin-inline-start: calc(calc(var(--spacing) * 2) * var(--tw-space-x-reverse)); margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-x-reverse))); } :where(.space-x-4 > :not(:last-child)) { --tw-space-x-reverse: 0; margin-inline-start: calc(calc(var(--spacing) * 4) * var(--tw-space-x-reverse)); margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-x-reverse))); } :where(.divide-y > :not(:last-child)) { --tw-divide-y-reverse: 0; border-bottom-style: var(--tw-border-style); border-top-style: var(--tw-border-style); border-top-width: calc(1px * var(--tw-divide-y-reverse)); border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse))); } :where(.divide-\[\#F0ECE3\] > :not(:last-child)) { border-color: #F0ECE3; } .overflow-x-auto { overflow-x: auto; } .overflow-y-auto { overflow-y: auto; } .rounded { border-radius: 0.25rem; } .rounded-full { border-radius: calc(infinity * 1px); } .rounded-lg { border-radius: var(--radius-lg); } .rounded-md { border-radius: var(--radius-md); } .rounded-xl { border-radius: var(--radius-xl); } .border { border-style: var(--tw-border-style); border-width: 1px; } .border-b { border-bottom-style: var(--tw-border-style); border-bottom-width: 1px; } .border-\[\#33312E\] { border-color: #33312E; } .border-\[\#A0CFA6\] { border-color: #A0CFA6; } .border-\[\#B0CBE0\] { border-color: #B0CBE0; } .border-\[\#B3D6B9\] { border-color: #B3D6B9; } .border-\[\#BACCDD\] { border-color: #BACCDD; } .border-\[\#C6D8E8\] { border-color: #C6D8E8; } .border-\[\#C8E0CD\] { border-color: #C8E0CD; } .border-\[\#D1C9BC\] { border-color: #D1C9BC; } .border-\[\#D9A89F\] { border-color: #D9A89F; } .border-\[\#DCD6C8\] { border-color: #DCD6C8; } .border-\[\#E0BCB2\] { border-color: #E0BCB2; } .border-\[\#E5E0D4\] { border-color: #E5E0D4; } .border-\[\#E8D0C9\] { border-color: #E8D0C9; } .border-\[\#E8E3D8\] { border-color: #E8E3D8; } .border-\[\#E9E4D9\] { border-color: #E9E4D9; } .border-\[\#EAE7E0\] { border-color: #EAE7E0; } .border-\[\#F0ECE3\] { border-color: #F0ECE3; } .bg-\[\#1C1B1A\] { background-color: #1C1B1A; } .bg-\[\#1E1E1E\] { background-color: #1E1E1E; } .bg-\[\#201F1D\] { background-color: #201F1D; } .bg-\[\#333\] { background-color: #333; } .bg-\[\#242321\] { background-color: #242321; } .bg-\[\#CBE5CF\] { background-color: #CBE5CF; } .bg-\[\#D2E2F0\] { background-color: #D2E2F0; } .bg-\[\#D5E8D8\] { background-color: #D5E8D8; } .bg-\[\#E1E8F0\] { background-color: #E1E8F0; } .bg-\[\#E4DDD1\] { background-color: #E4DDD1; } .bg-\[\#E5DFC3\] { background-color: #E5DFC3; } .bg-\[\#EEF3F8\] { background-color: #EEF3F8; } .bg-\[\#EEF5EF\] { background-color: #EEF5EF; } .bg-\[\#EFECE3\] { background-color: #EFECE3; } .bg-\[\#F2D8D0\] { background-color: #F2D8D0; } .bg-\[\#F4F1EA\] { background-color: #F4F1EA; } .bg-\[\#F5E0DC\] { background-color: #F5E0DC; } .bg-\[\#FAF0EE\] { background-color: #FAF0EE; } .bg-\[\#FAF8F3\] { background-color: #FAF8F3; } .bg-\[\#FAF9F5\]\/50 { background-color: color-mix(in oklab, #FAF9F5 50%, transparent); } .bg-white { background-color: var(--color-white); } .p-1 { padding: var(--spacing); } .p-2\.5 { padding: calc(var(--spacing) * 2.5); } .p-3 { padding: calc(var(--spacing) * 3); } .p-4 { padding: calc(var(--spacing) * 4); } .p-5 { padding: calc(var(--spacing) * 5); } .p-6 { padding: calc(var(--spacing) * 6); } .px-2 { padding-inline: calc(var(--spacing) * 2); } .px-2\.5 { padding-inline: calc(var(--spacing) * 2.5); } .px-3 { padding-inline: calc(var(--spacing) * 3); } .px-4 { padding-inline: calc(var(--spacing) * 4); } .py-0\.5 { padding-block: calc(var(--spacing) * 0.5); } .py-1 { padding-block: var(--spacing); } .py-1\.5 { padding-block: calc(var(--spacing) * 1.5); } .py-2 { padding-block: calc(var(--spacing) * 2); } .pt-2 { padding-top: calc(var(--spacing) * 2); } .pt-4 { padding-top: calc(var(--spacing) * 4); } .pt-10 { padding-top: calc(var(--spacing) * 10); } .pb-2 { padding-bottom: calc(var(--spacing) * 2); } .pb-4 { padding-bottom: calc(var(--spacing) * 4); } .pb-5 { padding-bottom: calc(var(--spacing) * 5); } .pb-20 { padding-bottom: calc(var(--spacing) * 20); } .text-center { text-align: center; } .text-left { text-align: left; } .text-right { text-align: right; } .text-2xl { font-size: var(--text-2xl); line-height: var(--tw-leading, var(--text-2xl--line-height)); } .text-3xl { font-size: var(--text-3xl); line-height: var(--tw-leading, var(--text-3xl--line-height)); } .text-base { font-size: var(--text-base); line-height: var(--tw-leading, var(--text-base--line-height)); } .text-sm { font-size: var(--text-sm); line-height: var(--tw-leading, var(--text-sm--line-height)); } .text-xs { font-size: var(--text-xs); line-height: var(--tw-leading, var(--text-xs--line-height)); } .text-\[10px\] { font-size: 10px; } .text-\[11px\] { font-size: 11px; } .leading-normal { --tw-leading: var(--leading-normal); line-height: var(--leading-normal); } .leading-relaxed { --tw-leading: var(--leading-relaxed); line-height: var(--leading-relaxed); } .leading-tight { --tw-leading: var(--leading-tight); line-height: var(--leading-tight); } .font-bold { --tw-font-weight: var(--font-weight-bold); font-weight: var(--font-weight-bold); } .font-medium { --tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium); } .font-normal { --tw-font-weight: var(--font-weight-normal); font-weight: var(--font-weight-normal); } .font-semibold { --tw-font-weight: var(--font-weight-semibold); font-weight: var(--font-weight-semibold); } .tracking-tight { --tw-tracking: var(--tracking-tight); letter-spacing: var(--tracking-tight); } .tracking-wider { --tw-tracking: var(--tracking-wider); letter-spacing: var(--tracking-wider); } .text-\[\#1C1B1A\] { color: #1C1B1A; } .text-\[\#2E6B3B\] { color: #2E6B3B; } .text-\[\#2E568A\] { color: #2E568A; } .text-\[\#4A4740\] { color: #4A4740; } .text-\[\#4F627A\] { color: #4F627A; } .text-\[\#6E5A55\] { color: #6E5A55; } .text-\[\#201F1D\] { color: #201F1D; } .text-\[\#524F47\] { color: #524F47; } .text-\[\#615E58\] { color: #615E58; } .text-\[\#665D30\] { color: #665D30; } .text-\[\#736F65\] { color: #736F65; } .text-\[\#827E73\] { color: #827E73; } .text-\[\#66635B\] { color: #66635B; } .text-\[\#526956\] { color: #526956; } .text-\[\#666156\] { color: #666156; } .text-\[\#A8A296\] { color: #A8A296; } .text-\[\#B83A28\] { color: #B83A28; } .text-\[\#C24E38\] { color: #C24E38; } .text-\[\#D4D4D4\] { color: #D4D4D4; } .text-\[\#E3DFD5\] { color: #E3DFD5; } .text-\[\#EEE\] { color: #EEE; } .text-\[\#FAF9F5\] { color: #FAF9F5; } .uppercase { text-transform: uppercase; } .italic { font-style: italic; } .transition-all { transition-property: all; transition-timing-function: var(--tw-ease, var(--default-transition-timing-function)); transition-duration: var(--tw-duration, var(--default-transition-duration)); } .transition-colors { transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to; transition-timing-function: var(--tw-ease, var(--default-transition-timing-function)); transition-duration: var(--tw-duration, var(--default-transition-duration)); } @media (hover: hover) { .hover\:border-\[\#201F1D\]:hover { border-color: #201F1D; } .hover\:bg-\[\#444\]:hover { background-color: #444; } .hover\:bg-\[\#383632\]:hover { background-color: #383632; } .hover\:bg-\[\#E4DFD2\]:hover { background-color: #E4DFD2; } .hover\:text-\[\#111\]:hover { color: #111; } .hover\:text-\[\#201F1D\]:hover { color: #201F1D; } } @media (width >= 40rem) { .sm\:p-8 { padding: calc(var(--spacing) * 8); } .sm\:px-6 { padding-inline: calc(var(--spacing) * 6); } .sm\:pt-14 { padding-top: calc(var(--spacing) * 14); } .sm\:text-3xl { font-size: var(--text-3xl); line-height: var(--tw-leading, var(--text-3xl--line-height)); } .sm\:text-4xl { font-size: var(--text-4xl); line-height: var(--tw-leading, var(--text-4xl--line-height)); } .sm\:text-5xl { font-size: var(--text-5xl); line-height: var(--tw-leading, var(--text-5xl--line-height)); } .sm\:text-lg { font-size: var(--text-lg); line-height: var(--tw-leading, var(--text-lg--line-height)); } .sm\:text-sm { font-size: var(--text-sm); line-height: var(--tw-leading, var(--text-sm--line-height)); } } @media (width >= 48rem) { .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .md\:flex-row { flex-direction: row; } .md\:items-center { align-items: center; } } @media (width >= 64rem) { .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } } } @property --tw-space-y-reverse { syntax: "*"; inherits: false; initial-value: 0; } @property --tw-space-x-reverse { syntax: "*"; inherits: false; initial-value: 0; } @property --tw-divide-y-reverse { syntax: "*"; inherits: false; initial-value: 0; } @property --tw-border-style { syntax: "*"; inherits: false; initial-value: solid; } @property --tw-leading { syntax: "*"; inherits: false; } @property --tw-font-weight { syntax: "*"; inherits: false; } @property --tw-tracking { syntax: "*"; inherits: false; } @layer properties { @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) { *, ::before, ::after, ::backdrop { --tw-space-y-reverse: 0; --tw-space-x-reverse: 0; --tw-divide-y-reverse: 0; --tw-border-style: solid; --tw-leading: initial; --tw-font-weight: initial; --tw-tracking: initial; } } } /* ************************************ */ body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #FDFCFB; color: #0F172A; line-height: 1.6; -webkit-font-smoothing: antialiased; } button { background: revert-layer; } .font-serif-editorial { font-family: 'Newsreader', Georgia, serif; } .font-mono-code { font-family: 'JetBrains Mono', monospace; } /* Custom Scrollbar */ ::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-track { background: #F1F5F9; } ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; } ::-webkit-scrollbar-thumb:hover { background: #94A3B8; } .timeline-track { position: relative; height: 36px; background: #F8FAFC; border-radius: 10px; overflow: hidden; border: 1px solid #E2E8F0; } .timeline-block { position: absolute; top: 3px; bottom: 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.725rem; font-weight: 600; transition: all 0.2s ease; user-select: none; } .block-parse { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; } .block-blocked { background: #FFE4E6; color: #E11D48; border: 1px dashed #FDA4AF; background-image: repeating-linear-gradient( 45deg, rgba(225, 29, 72, 0.05), rgba(225, 29, 72, 0.05) 8px, transparent 8px, transparent 16px ); } .block-fetch { background: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; } .block-exec-sync { background: #FECDD3; color: #9F1239; border: 1px solid #FDA4AF; } .block-exec-async { background: #C7D2FE; color: #3730A3; border: 1px solid #A5B4FC; } .block-exec-defer { background: #A7F3D0; color: #065F46; border: 1px solid #6EE7B7; } #wiz-code-snippet {background: #000;} .playhead-line { position: absolute; top: 0; bottom: 0; width: 2px; background-color: #0F172A; z-index: 20; pointer-events: none; transition: left 0.05s linear; } .playhead-line::after { content: ''; position: absolute; top: -4px; left: -4px; width: 10px; height: 10px; background: #0F172A; border-radius: 50%; } .tab-btn { transition: all 0.15s ease; } .tab-btn.active-sync { background-color: #FFF1F2; border-color: #FECDD3; color: #E11D48; font-weight: 600; } .tab-btn.active-async { background-color: #EEF2FF; border-color: #C7D2FE; color: #4F46E5; font-weight: 600; } .tab-btn.active-defer { background-color: #ECFDF5; border-color: #A7F3D0; color: #059669; font-weight: 600; } /* Clean Minimalist Cards */ .soft-card { background: #FFFFFF; border: 1px solid #F1F5F9; border-radius: 20px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02), 0 1px 2px -1px rgba(0, 0, 0, 0.02); transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; } .soft-card:hover { border-color: #E2E8F0; box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05); } /* Range Input Styling */ input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; } input[type=range]:focus { outline: none; } input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #E2E8F0; border-radius: 3px; } input[type=range]::-webkit-slider-thumb { height: 18px; width: 18px; border-radius: 50%; background: #0F172A; cursor: pointer; -webkit-appearance: none; margin-top: -6px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }</style><div class="min-h-screen pb-20"><main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 space-y-16"><section class="space-y-6 text-center mx-auto"><h2 class="text-3xl sm:text-5xl font-normal font-serif-editorial text-[#1C1B1A] leading-tight tracking-tight"><span class="ez-toc-section" id="understanding-async-defer"></span>
+Understanding <code class="font-mono-code bg-[#EFECE3] px-2 py-0.5 rounded text-2xl sm:text-4xl text-[#B83A28]">async</code> &amp; <code class="font-mono-code bg-[#EFECE3] px-2 py-0.5 rounded text-2xl sm:text-4xl text-[#2E568A]">defer</code><span class="ez-toc-section-end"></span></h2><p class="text-base sm:text-lg text-[#615E58] font-normal leading-relaxed"></p><p>How <a href="/en/html-script-tag/">HTML script</a> loading attributes alter parser blocking, background network fetches, and <a href="/en/dom-document-object-model/">DOM</a> execution order explained through interactive timeline simulations and live execution logs.</p><p></p><div class="flex flex-col gap-4 pt-4 text-left"><div class="p-5 rounded-xl bg-[#FAF0EE] border border-[#E8D0C9] space-y-2"><div class="flex items-center justify-between">
+<span class="font-mono-code font-semibold text-xs px-2 py-0.5 rounded bg-[#F2D8D0] text-[#C24E38] border border-[#E0BCB2]">
+&lt;script src=”…”&gt;
+</span>
+<span class="text-[11px] font-semibold text-[#C24E38] uppercase tracking-wider">Default / Sync</span></div><div class="font-bold text-md text-[#201F1D]">Blocks HTML Parsing</div><p class="text-xs text-[#6E5A55] leading-normal">
+HTML parsing stops immediately. The browser fetches the script over the network and executes it before resuming HTML parsing.</p></div><div class="p-5 rounded-xl bg-[#EEF5EF] border border-[#C8E0CD] space-y-2"><div class="flex items-center justify-between">
+<span class="font-mono-code font-semibold text-xs px-2 py-0.5 rounded bg-[#D5E8D8] text-[#2E6B3B] border border-[#B3D6B9]">
+&lt;script async src=”…”&gt;
+</span>
+<span class="text-[11px] font-semibold text-[#2E6B3B] uppercase tracking-wider">Asynchronous</span></div><div class="font-bold text-md text-[#201F1D]">Fetches Parallel, Interrupts Parse</div><p class="text-xs text-[#526956] leading-normal">
+Downloads in background while HTML parses. As soon as download finishes, HTML parsing pauses to execute the script immediately.</p></div><div class="p-5 rounded-xl bg-[#EEF3F8] border border-[#C6D8E8] space-y-2"><div class="flex items-center justify-between">
+<span class="font-mono-code font-semibold text-xs px-2 py-0.5 rounded bg-[#D2E2F0] text-[#2E568A] border border-[#B0CBE0]">
+&lt;script defer src=”…”&gt;
+</span>
+<span class="text-[11px] font-semibold text-[#2E568A] uppercase tracking-wider">Deferred</span></div><div class="font-bold text-md text-[#201F1D]">Fetches Parallel, Executes Last</div><p class="text-xs text-[#4F627A] leading-normal">
+Downloads in background without blocking parsing. Executes in document order after HTML parsing is completely finished.</p></div></div></section><section id="simulator" class="soft-card p-6 sm:p-8 space-y-6"><div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#EAE7E0] pb-5"><div><div class="text-xs font-semibold uppercase tracking-wider text-[#827E73] mb-1">Interactive Thread Visualizer</div><h2 class="text-2xl font-serif-editorial text-[#201F1D]"><span class="ez-toc-section" id="browser-execution-timeline"></span>Browser Execution Timeline<span class="ez-toc-section-end"></span></h2></div><div class="flex flex-wrap items-center gap-1.5 p-1 bg-[#F4F1EA] rounded-lg border border-[#E5E0D4] text-xs">
+<button id="btn-mode-sync" class="tab-btn px-3 py-1.5 rounded-md text-[#524F47] hover:text-[#111]">Default Sync</button>
+<button id="btn-mode-async" class="tab-btn px-3 py-1.5 rounded-md text-[#524F47] hover:text-[#111]">async</button>
+<button id="btn-mode-defer" class="tab-btn px-3 py-1.5 rounded-md text-[#524F47] hover:text-[#111]">defer</button>
+<button id="btn-mode-compare" class="tab-btn px-3 py-1.5 rounded-md text-[#524F47] hover:text-[#111]">Side-by-Side All</button></div></div><div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-[#FAF8F3] border border-[#E9E4D9]"><div class="flex items-center space-x-2">
+<button id="sim-play-btn" class="px-4 py-2 rounded-lg bg-[#201F1D] text-[#FAF9F5] text-xs font-medium hover:bg-[#383632] transition-colors flex items-center gap-1.5">
+<span id="play-icon">▶</span> <span id="play-text">Play Simulation</span>
+</button>
+<button id="sim-reset-btn" class="px-3 py-2 rounded-lg bg-[#EFECE3] border border-[#DCD6C8] text-[#524F47] text-xs font-medium hover:bg-[#E4DFD2] transition-colors">
+Reset
+</button></div><div class="flex items-center space-x-4 flex-1 max-w-xs">
+<span class="text-xs font-mono-code text-[#736F65]">Time:</span>
+<input type="range" id="sim-scrubber" min="0" max="100" value="0" step="1" class="flex-1">
+<span id="sim-time-display" class="text-xs font-mono-code font-semibold text-[#201F1D] min-w-[50px] text-right">0 ms</span></div><div class="flex items-center space-x-2 text-xs text-[#736F65]">
+<span>Speed:</span>
+<button id="speed-05" class="px-2 py-1 rounded bg-[#EFECE3] text-[#201F1D]">0.5x</button>
+<button id="speed-10" class="px-2 py-1 rounded bg-[#201F1D] text-[#FAF9F5]">1.0x</button>
+<button id="speed-20" class="px-2 py-1 rounded bg-[#EFECE3] text-[#201F1D]">2.0x</button></div></div><div id="timeline-single-view" class="space-y-6 pt-2"><div class="flex flex-wrap items-center gap-4 text-xs text-[#66635B] pb-2 border-b border-[#F0ECE3]"><div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded bg-[#E4DDD1] border border-[#D1C9BC]"></span>
+<span>HTML Parsing</span></div><div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded bg-[#F5E0DC] border border-[#D9A89F]"></span>
+<span>Parser Blocked</span></div><div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded bg-[#E1E8F0] border border-[#BACCDD]"></span>
+<span>Network Fetch (Script Download)</span></div><div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded bg-[#CBE5CF] border border-[#A0CFA6]"></span>
+<span>JS Execution</span></div><div class="flex items-center gap-1.5">
+<span class="w-2 h-4 bg-[#201F1D]"></span>
+<span>DOMContentLoaded Event</span></div></div><div class="space-y-4 relative"><div class="space-y-1"><div class="flex justify-between items-center text-xs font-semibold text-[#4A4740]">
+<span>Main Thread: HTML Parser</span>
+<span id="parser-state-badge" class="font-mono-code text-[11px] text-[#2E6B3B]">Parsing HTML…</span></div><div class="timeline-track" id="track-parser"><div class="playhead-line" id="playhead-single"></div></div></div><div class="space-y-1"><div class="flex justify-between items-center text-xs font-semibold text-[#4A4740]">
+<span>Network &amp; JS Execution Thread</span>
+<span id="network-state-badge" class="font-mono-code text-[11px] text-[#615E58]">Idle</span></div><div class="timeline-track" id="track-network"></div></div></div><div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#E8E3D8] flex items-start gap-3"><div class="w-6 h-6 rounded-full bg-[#E5DFC3] text-[#665D30] font-mono-code text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+i</div><div class="space-y-1"><div class="text-xs font-bold text-[#201F1D]" id="sim-status-title">Timeline Initialized</div><p class="text-xs text-[#66635B] leading-relaxed" id="sim-status-desc">
+Click “Play Simulation” or drag the slider to observe how the browser parses HTML nodes and schedules JavaScript execution.</p></div></div></div><div id="timeline-compare-view" class="space-y-6 pt-2 hidden"><p class="text-xs text-[#66635B]">
+Comparing all three loading behaviors side-by-side over a 1000ms document load timeline:</p><div class="p-4 rounded-xl bg-[#FAF0EE] border border-[#E8D0C9] space-y-2"><div class="flex items-center justify-between text-xs font-bold text-[#C24E38]">
+<span>1. Standard &lt;script src=”…”&gt;</span>
+<span class="font-mono-code font-normal text-[11px]">Blocks parser 600ms total</span></div><div class="timeline-track" id="compare-track-sync"><div class="playhead-line" id="playhead-compare-1"></div></div></div><div class="p-4 rounded-xl bg-[#EEF5EF] border border-[#C8E0CD] space-y-2"><div class="flex items-center justify-between text-xs font-bold text-[#2E6B3B]">
+<span>2. &lt;script async src=”…”&gt;</span>
+<span class="font-mono-code font-normal text-[11px]">Fetches in background, interrupts parser when ready</span></div><div class="timeline-track" id="compare-track-async"><div class="playhead-line" id="playhead-compare-2"></div></div></div><div class="p-4 rounded-xl bg-[#EEF3F8] border border-[#C6D8E8] space-y-2"><div class="flex items-center justify-between text-xs font-bold text-[#2E568A]">
+<span>3. &lt;script defer src=”…”&gt;</span>
+<span class="font-mono-code font-normal text-[11px]">Zero parser blocking, runs after DOM construction</span></div><div class="timeline-track" id="compare-track-defer"><div class="playhead-line" id="playhead-compare-3"></div></div></div></div></section><section id="comparison" class="space-y-6"><div class="text-center space-y-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#827E73]">Architectural Comparison</span><h2 class="text-2xl sm:text-3xl font-serif-editorial text-[#201F1D]"><span class="ez-toc-section" id="side-by-side-behavior-matrix"></span>Side-by-Side Behavior Matrix<span class="ez-toc-section-end"></span></h2><p class="text-xs sm:text-sm text-[#66635B] max-w-2xl mx-auto">
+A comprehensive breakdown of network lifecycle, DOM blocking, execution ordering, and document readiness guarantees.</p></div><div class="overflow-x-auto soft-card"><table class="w-full text-left text-xs border-collapse"><thead><tr class="bg-[#FAF8F3] border-b border-[#EAE7E0] text-[#524F47] font-semibold"><th class="p-4 font-bold">Feature / Behavior</th><th class="p-4 text-[#C24E38]">Standard &lt;script&gt;</th><th class="p-4 text-[#2E6B3B]">&lt;script async&gt;</th><th class="p-4 text-[#2E568A]">&lt;script defer&gt;</th></tr></thead><tbody class="divide-y divide-[#F0ECE3] text-[#201F1D]"><tr><td class="p-4 font-semibold bg-[#FAF9F5]/50">HTML Parsing During Fetch</td><td class="p-4 text-[#B83A28] font-medium">❌ Blocked (Paused)</td><td class="p-4 text-[#2E6B3B] font-medium">✓ Unblocked (Parallel)</td><td class="p-4 text-[#2E568A] font-medium">✓ Unblocked (Parallel)</td></tr><tr><td class="p-4 font-semibold bg-[#FAF9F5]/50">HTML Parsing During Execution</td><td class="p-4 text-[#B83A28] font-medium">❌ Blocked (Paused)</td><td class="p-4 text-[#B83A28] font-medium">❌ Blocked (Interrupts DOM)</td><td class="p-4 text-[#2E568A] font-medium">✓ Unblocked (After HTML Parse)</td></tr><tr><td class="p-4 font-semibold bg-[#FAF9F5]/50">Execution Order Guaranteed?</td><td class="p-4 text-[#2E6B3B] font-medium">✓ Yes (Document Order)</td><td class="p-4 text-[#B83A28] font-medium">❌ No (First Downloaded First)</td><td class="p-4 text-[#2E568A] font-medium">✓ Yes (Document Order)</td></tr><tr><td class="p-4 font-semibold bg-[#FAF9F5]/50">DOMContentLoaded Blocked?</td><td class="p-4 text-[#201F1D]">Yes (Waiting for script)</td><td class="p-4 text-[#201F1D]">Only if script executes beforehand</td><td class="p-4 text-[#2E568A] font-medium">Guaranteed before event</td></tr><tr><td class="p-4 font-semibold bg-[#FAF9F5]/50">DOM Elements Guaranteed Ready?</td><td class="p-4 text-[#B83A28]">❌ Only elements above tag</td><td class="p-4 text-[#B83A28]">❌ Not guaranteed</td><td class="p-4 text-[#2E568A] font-medium">✓ Fully constructed DOM ready</td></tr><tr><td class="p-4 font-semibold bg-[#FAF9F5]/50">Primary Purpose &amp; Use Cases</td><td class="p-4 text-[#66635B]">
+Legacy scripts or critical inline initialization required before rendering.</td><td class="p-4 text-[#66635B]">
+Independent 3rd-party trackers, ads, analytics (Google Analytics, Sentry).</td><td class="p-4 text-[#66635B]">
+Main application code, UI frameworks, scripts dependent on DOM or other modules.</td></tr></tbody></table></div></section><section id="wizard" class="soft-card p-6 sm:p-8 space-y-6"><div class="border-b border-[#EAE7E0] pb-4">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#827E73]">Practical Recommendation Engine</span><h2 class="text-2xl font-serif-editorial text-[#201F1D]"><span class="ez-toc-section" id="which-attribute-should-you-use"></span>Which attribute should you use?<span class="ez-toc-section-end"></span></h2><p class="text-xs text-[#66635B]">Answer 3 simple questions to receive a tailored script loading strategy.</p></div><div class="grid grid-cols-1 md:grid-cols-3 gap-6"><div class="space-y-3 p-4 rounded-xl bg-[#FAF8F3] border border-[#E9E4D9]"><div class="text-xs font-bold text-[#827E73]">STEP 1</div>
+<label class="block text-xs font-bold text-[#201F1D]">Does your script interact with or manipulate DOM elements?</label><div class="space-y-2 text-xs">
+<button class="wiz-btn w-full p-2.5 rounded-lg border border-[#DCD6C8] bg-white text-left font-medium hover:border-[#201F1D] transition-all active" data-q="q1" data-val="yes">
+Yes, it Queries / Alters DOM
+</button>
+<button class="wiz-btn w-full p-2.5 rounded-lg border border-[#DCD6C8] bg-white text-left font-medium hover:border-[#201F1D] transition-all" data-q="q1" data-val="no">
+No, completely independent (e.g. tracking)
+</button></div></div><div class="space-y-3 p-4 rounded-xl bg-[#FAF8F3] border border-[#E9E4D9]"><div class="text-xs font-bold text-[#827E73]">STEP 2</div>
+<label class="block text-xs font-bold text-[#201F1D]">Does execution order relative to other scripts matter?</label><div class="space-y-2 text-xs">
+<button class="wiz-btn w-full p-2.5 rounded-lg border border-[#DCD6C8] bg-white text-left font-medium hover:border-[#201F1D] transition-all active" data-q="q2" data-val="yes">
+Yes, scripts depend on order
+</button>
+<button class="wiz-btn w-full p-2.5 rounded-lg border border-[#DCD6C8] bg-white text-left font-medium hover:border-[#201F1D] transition-all" data-q="q2" data-val="no">
+No, standalone script
+</button></div></div><div class="space-y-3 p-4 rounded-xl bg-[#FAF8F3] border border-[#E9E4D9]"><div class="text-xs font-bold text-[#827E73]">STEP 3</div>
+<label class="block text-xs font-bold text-[#201F1D]">Is it formatted as an ES Module (<code class="font-mono-code">type="module"</code>)?</label><div class="space-y-2 text-xs">
+<button class="wiz-btn w-full p-2.5 rounded-lg border border-[#DCD6C8] bg-white text-left font-medium hover:border-[#201F1D] transition-all" data-q="q3" data-val="yes">
+Yes, ES Module
+</button>
+<button class="wiz-btn w-full p-2.5 rounded-lg border border-[#DCD6C8] bg-white text-left font-medium hover:border-[#201F1D] transition-all active" data-q="q3" data-val="no">
+No, standard script
+</button></div></div></div><div id="wizard-result" class="p-5 rounded-xl bg-[#EEF3F8] border border-[#C6D8E8] space-y-3"><div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-[#2E568A]">Recommended Strategy</span>
+<span id="wiz-badge" class="font-mono-code text-xs px-2.5 py-0.5 rounded bg-[#D2E2F0] text-[#2E568A] font-semibold border border-[#B0CBE0]">
+&lt;script defer src=”app.js”&gt;&lt;/script&gt;
+</span></div><div id="wiz-title" class="text-base font-bold text-[#201F1D]">Use <code class="font-mono-code font-bold text-[#2E568A]">defer</code> in the <code class="font-mono-code">&lt;head&gt;</code></div><p id="wiz-rationale" class="text-xs text-[#4F627A] leading-relaxed">
+Since your script interacts with DOM elements and relies on execution order, <code class="font-mono-code">defer</code> is ideal. It downloads in parallel without blocking HTML parsing, guarantees DOM readiness, and maintains script order.</p><div class="relative bg-[#1E1E1E] text-[#D4D4D4] p-3 rounded-lg font-mono-code text-xs overflow-x-auto flex items-center justify-between">
+<code id="wiz-code-snippet">&lt;script defer src="main.js"&gt;&lt;/script&gt;</code>
+<button id="wiz-copy-btn" class="px-2 py-1 rounded bg-[#333] hover:bg-[#444] text-[11px] text-[#EEE] transition-colors">
+Copy Snippet
+</button></div></div></section><section id="sandbox" class="soft-card p-6 sm:p-8 space-y-6"><div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#EAE7E0] pb-4"><div><div class="text-xs font-semibold uppercase tracking-wider text-[#827E73]">Live Browser Console Simulation</div><h2 class="text-2xl font-serif-editorial text-[#201F1D]"><span class="ez-toc-section" id="devtools-execution-sandbox"></span>DevTools Execution Sandbox<span class="ez-toc-section-end"></span></h2></div><div class="flex items-center gap-2">
+<select id="sandbox-preset" class="px-3 py-1.5 rounded-lg bg-[#FAF8F3] border border-[#DCD6C8] text-xs font-medium text-[#201F1D]"><option value="sync">Preset 1: Standard &lt;script&gt; in &lt;head&gt;</option><option value="async">Preset 2: &lt;script async&gt; (Analytics &amp; Tracker)</option><option value="defer" selected>Preset 3: &lt;script defer&gt; (App &amp; UI Logic)</option><option value="mixed">Preset 4: Mixed (Async Tracker + Defer Main App)</option>
+</select>
+<button id="sandbox-run-btn" class="px-4 py-1.5 rounded-lg bg-[#201F1D] text-[#FAF9F5] text-xs font-medium hover:bg-[#383632] transition-colors">
+Simulate Page Load
+</button></div></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="space-y-2"><div class="text-xs font-bold text-[#524F47] flex items-center justify-between">
+<span>HTML Document Markup</span>
+<span class="text-[10px] text-[#827E73]">index.html</span></div><pre id="sandbox-code-view" class="bg-[#242321] text-[#E3DFD5] p-4 rounded-xl text-xs font-mono-code leading-relaxed overflow-x-auto h-64">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;script defer src="analytics.js"&gt;&lt;/script&gt;
+  &lt;script defer src="app.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id="title"&gt;Hello World&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div><div class="space-y-2"><div class="text-xs font-bold text-[#524F47] flex items-center justify-between">
+<span>Browser Console Logs</span>
+<button id="sandbox-clear-btn" class="text-[11px] text-[#827E73] hover:text-[#201F1D]">Clear Console</button></div><div id="sandbox-console-output" class="bg-[#1C1B1A] text-[#A8A296] p-4 rounded-xl text-xs font-mono-code leading-relaxed h-64 overflow-y-auto space-y-1.5 border border-[#33312E]"><div class="text-[#666156] italic">[Console cleared. Click “Simulate Page Load” above]</div></div></div></div></section><section id="edge-cases" class="space-y-6"><div class="text-center space-y-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#827E73]">Deep-Dive Knowledge</span><h2 class="text-2xl sm:text-3xl font-serif-editorial text-[#201F1D]"><span class="ez-toc-section" id="edge-cases-modern-rules"></span>Edge Cases &amp; Modern Rules<span class="ez-toc-section-end"></span></h2><p class="text-xs sm:text-sm text-[#66635B] max-w-2xl mx-auto">
+Important nuances involving inline scripts, ES modules, dynamic injection, and Web Vitals impact.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="soft-card p-6 space-y-3"><div class="w-8 h-8 rounded-lg bg-[#FAF0EE] text-[#C24E38] border border-[#E8D0C9] font-mono-code font-bold text-xs flex items-center justify-center">
+01</div><h3 class="font-bold text-sm text-[#201F1D]"><span class="ez-toc-section" id="inline-scripts-ignore-async-defer"></span>Inline Scripts Ignore <code class="font-mono-code">async</code> &amp; <code class="font-mono-code">defer</code><span class="ez-toc-section-end"></span></h3><p class="text-xs text-[#66635B] leading-relaxed">
+Applying <code class="font-mono-code">async</code> or <code class="font-mono-code">defer</code> to inline script tags (without a <code class="font-mono-code">src</code> attribute) is ignored by modern browsers. Inline scripts always execute synchronously and block the HTML parser unless declared as <code class="font-mono-code">type="module"</code>.</p></div><div class="soft-card p-6 space-y-3"><div class="w-8 h-8 rounded-lg bg-[#EEF3F8] text-[#2E568A] border border-[#C6D8E8] font-mono-code font-bold text-xs flex items-center justify-center">
+02</div><h3 class="font-bold text-sm text-[#201F1D]"><span class="ez-toc-section" id="es-modules-default-to-defer-automatically"></span>ES Modules Default to <code class="font-mono-code">defer</code> Automatically<span class="ez-toc-section-end"></span></h3><p class="text-xs text-[#66635B] leading-relaxed">
+When using <code class="font-mono-code">&lt;script type="module" src="..."&gt;</code>, the browser automatically applies <code class="font-mono-code">defer</code> behavior by default! Module scripts download in parallel and defer execution until HTML parsing completes. You can explicitly add <code class="font-mono-code">async</code> to execute a module as soon as it arrives.</p></div><div class="soft-card p-6 space-y-3"><div class="w-8 h-8 rounded-lg bg-[#EEF5EF] text-[#2E6B3B] border border-[#C8E0CD] font-mono-code font-bold text-xs flex items-center justify-center">
+03</div><h3 class="font-bold text-sm text-[#201F1D]"><span class="ez-toc-section" id="dynamic-scripts-documentcreateelement-default-to-async"></span>Dynamic Scripts (<code class="font-mono-code">document.createElement</code>) Default to <code class="font-mono-code">async</code><span class="ez-toc-section-end"></span></h3><p class="text-xs text-[#66635B] leading-relaxed">
+Scripts created via JavaScript (<code class="font-mono-code">document.createElement('script')</code>) automatically have <code class="font-mono-code">script.async = true</code> set by the spec! If you need ordered execution for dynamically inserted scripts, you must explicitly set <code class="font-mono-code">script.async = false</code>.</p></div><div class="soft-card p-6 space-y-3"><div class="w-8 h-8 rounded-lg bg-[#FAF8F3] text-[#827E73] border border-[#E9E4D9] font-mono-code font-bold text-xs flex items-center justify-center">
+04</div><h3 class="font-bold text-sm text-[#201F1D]"><span class="ez-toc-section" id="impact-on-core-web-vitals-inp-lcp-fcp"></span>Impact on Core Web Vitals (INP, LCP, FCP)<span class="ez-toc-section-end"></span></h3><p class="text-xs text-[#66635B] leading-relaxed">
+Replacing render-blocking standard scripts with <code class="font-mono-code">defer</code> directly improves First Contentful Paint (FCP) and <a href="/en/what-is-largest-contentful-paint-lcp/">Largest Contentful Paint (LCP)</a> by preventing parser pause. Offloading non-critical scripts to <code class="font-mono-code">async</code> reduces main thread jank and improves Interaction to Next Paint (INP).</p></div></div></section></main> <script>// Timeline Data
+      const TIMELINE_DATA = {
+        sync: {
+          parserBlocks: [
+            { type: 'parse', start: 0, end: 20, label: 'Parse 0-20%' },
+            { type: 'blocked', start: 20, end: 80, label: 'Parser Blocked 🚫' },
+            { type: 'parse', start: 80, end: 100, label: 'Parse 20-100%' }
+          ],
+          networkBlocks: [
+            { type: 'fetch', start: 20, end: 60, label: 'Fetch script.js' },
+            { type: 'exec-sync', start: 60, end: 80, label: 'Exec script.js' }
+          ],
+          events: [
+            { time: 100, label: 'DOMContentLoaded' }
+          ],
+          steps: [
+            { time: 0, title: 'HTML Parser Starts', desc: 'Browser receives index.html and begins parsing DOM nodes sequentially.' },
+            { time: 20, title: '🛑 <script> Tag Encountered', desc: 'HTML parser encounters <script src="/en/defer-vs-async/app.js"> in <head> and PAUSES immediately.' },
+            { time: 40, title: '🌐 Fetching Script File', desc: 'Browser downloads script over the network while HTML parsing remains frozen.' },
+            { time: 60, title: '⚡ Executing Script', desc: 'Download finishes. JavaScript engine compiles & executes script immediately.' },
+            { time: 80, title: '✓ Resuming HTML Parse', desc: 'Script execution completes. HTML parser resumes parsing remaining DOM nodes.' },
+            { time: 100, title: '📄 DOMContentLoaded Fired', desc: 'DOM construction finished. DOMContentLoaded event fires at 1000ms.' }
+          ]
+        },
+
+        async: {
+          parserBlocks: [
+            { type: 'parse', start: 0, end: 50, label: 'Parse 0-50%' },
+            { type: 'blocked', start: 50, end: 70, label: 'Interrupted 🚫' },
+            { type: 'parse', start: 70, end: 100, label: 'Parse 50-100%' }
+          ],
+          networkBlocks: [
+            { type: 'fetch', start: 20, end: 50, label: 'Async Fetch script.js' },
+            { type: 'exec-async', start: 50, end: 70, label: 'Exec script.js' }
+          ],
+          events: [
+            { time: 100, label: 'DOMContentLoaded' }
+          ],
+          steps: [
+            { time: 0, title: 'HTML Parser Starts', desc: 'Browser begins parsing HTML document.' },
+            { time: 20, title: '🚀 <script async> Encountered', desc: 'Fetch starts in background! HTML parser DOES NOT STOP and continues parsing DOM.' },
+            { time: 35, title: '⚡ Background Fetch Active', desc: 'HTML parser is at 35% while script downloads simultaneously.' },
+            { time: 50, title: '⚠️ Download Finished - Parser Interrupted!', desc: 'Script finished downloading! HTML parser is INSTANTLY PAUSED so script can execute immediately.' },
+            { time: 60, title: '⚡ Executing Async Script', desc: 'Script runs right now. Notice it interrupted DOM parsing mid-stream!' },
+            { time: 70, title: '✓ Resuming HTML Parse', desc: 'Script finished. HTML parser resumes parsing remaining DOM elements.' },
+            { time: 100, title: '📄 DOMContentLoaded Fired', desc: 'HTML parsing completes and DOMContentLoaded event fires.' }
+          ]
+        },
+
+        defer: {
+          parserBlocks: [
+            { type: 'parse', start: 0, end: 80, label: 'Parse 0-100% (Uninterrupted)' }
+          ],
+          networkBlocks: [
+            { type: 'fetch', start: 20, end: 50, label: 'Background Fetch' },
+            { type: 'exec-defer', start: 80, end: 95, label: 'Exec script.js' }
+          ],
+          events: [
+            { time: 95, label: 'DOMContentLoaded' }
+          ],
+          steps: [
+            { time: 0, title: 'HTML Parser Starts', desc: 'Browser begins parsing HTML structure.' },
+            { time: 20, title: '🚀 <script defer> Encountered', desc: 'Network request starts in parallel background thread. HTML parser continues 100% unhindered!' },
+            { time: 50, title: '✓ Download Complete (Waiting)', desc: 'Script download completes at 500ms, but execution is DEFERRED until HTML parsing finishes.' },
+            { time: 80, title: '🏗️ HTML Parsing Finished', desc: 'Entire DOM tree is fully constructed! Defer scripts now execute sequentially in order.' },
+            { time: 90, title: '⚡ Executing Deferred Script', desc: 'Script runs safely with full access to all DOM elements on the page.' },
+            { time: 95, title: '📄 DOMContentLoaded Fired', desc: 'Deferred scripts finished execution. DOMContentLoaded event fires immediately after!' }
+          ]
+        }
+      };
+
+      // Application State
+      let currentMode = 'sync';
+      let isComparing = false;
+      let currentTime = 0; // 0 - 100
+      let isPlaying = false;
+      let playbackSpeed = 1.0;
+      let animationFrameId = null;
+      let lastTimestamp = null;
+
+      // DOM Element References
+      let simPlayBtn, simResetBtn, simScrubber, simTimeDisplay, playIcon, playText;
+      let trackParser, trackNetwork, playheadSingle;
+      let btnModeSync, btnModeAsync, btnModeDefer, btnModeCompare;
+      let simSingleView, simCompareView;
+      let simStatusTitle, simStatusDesc, parserStateBadge, networkStateBadge;
+      let speed05, speed10, speed20;
+
+      function bindDOMElements() {
+        simPlayBtn = document.getElementById('sim-play-btn');
+        simResetBtn = document.getElementById('sim-reset-btn');
+        simScrubber = document.getElementById('sim-scrubber');
+        simTimeDisplay = document.getElementById('sim-time-display');
+        playIcon = document.getElementById('play-icon');
+        playText = document.getElementById('play-text');
+
+        trackParser = document.getElementById('track-parser');
+        trackNetwork = document.getElementById('track-network');
+        playheadSingle = document.getElementById('playhead-single');
+
+        btnModeSync = document.getElementById('btn-mode-sync');
+        btnModeAsync = document.getElementById('btn-mode-async');
+        btnModeDefer = document.getElementById('btn-mode-defer');
+        btnModeCompare = document.getElementById('btn-mode-compare');
+
+        simSingleView = document.getElementById('timeline-single-view');
+        simCompareView = document.getElementById('timeline-compare-view');
+
+        simStatusTitle = document.getElementById('sim-status-title');
+        simStatusDesc = document.getElementById('sim-status-desc');
+        parserStateBadge = document.getElementById('parser-state-badge');
+        networkStateBadge = document.getElementById('network-state-badge');
+
+        speed05 = document.getElementById('speed-05');
+        speed10 = document.getElementById('speed-10');
+        speed20 = document.getElementById('speed-20');
+      }
+
+      function initSimulator() {
+        bindDOMElements();
+        updateModeButtons();
+        renderTimelineTracks();
+        updateTimePosition(0);
+
+        speed05?.addEventListener('click', () => setSpeed(0.5, speed05));
+        speed10?.addEventListener('click', () => setSpeed(1.0, speed10));
+        speed20?.addEventListener('click', () => setSpeed(2.0, speed20));
+
+        simPlayBtn?.addEventListener('click', togglePlay);
+        simResetBtn?.addEventListener('click', resetSimulation);
+        simScrubber?.addEventListener('input', (e) => {
+          pauseSimulation();
+          const val = Number(e.target.value);
+          updateTimePosition(val);
+        });
+
+        btnModeSync?.addEventListener('click', () => selectMode('sync'));
+        btnModeAsync?.addEventListener('click', () => selectMode('async'));
+        btnModeDefer?.addEventListener('click', () => selectMode('defer'));
+        btnModeCompare?.addEventListener('click', toggleCompareMode);
+
+        renderCompareTracks();
+      }
+
+      function setSpeed(speed, activeBtn) {
+        playbackSpeed = speed;
+        [speed05, speed10, speed20].forEach(b => {
+          if (b) {
+            b.className = 'px-2 py-1 rounded bg-[#EFECE3] text-[#201F1D]';
+          }
+        });
+        if (activeBtn) activeBtn.className = 'px-2 py-1 rounded bg-[#201F1D] text-[#FAF9F5]';
+      }
+
+      function selectMode(mode) {
+        currentMode = mode;
+        isComparing = false;
+        if (simSingleView) simSingleView.classList.remove('hidden');
+        if (simCompareView) simCompareView.classList.add('hidden');
+        
+        updateModeButtons();
+        renderTimelineTracks();
+        updateTimePosition(currentTime);
+      }
+
+      function toggleCompareMode() {
+        isComparing = true;
+        if (simSingleView) simSingleView.classList.add('hidden');
+        if (simCompareView) simCompareView.classList.remove('hidden');
+
+        [btnModeSync, btnModeAsync, btnModeDefer].forEach(b => b?.classList.remove('active-sync', 'active-async', 'active-defer'));
+        if (btnModeCompare) {
+          btnModeCompare.className = 'tab-btn px-3 py-1.5 rounded-md text-[#201F1D] font-bold bg-[#FAF8F3] border border-[#DCD6C8]';
+        }
+      }
+
+      function updateModeButtons() {
+        if (btnModeCompare) {
+          btnModeCompare.className = 'tab-btn px-3 py-1.5 rounded-md text-[#524F47] hover:text-[#111]';
+        }
+
+        [btnModeSync, btnModeAsync, btnModeDefer].forEach(b => {
+          if (b) b.className = 'tab-btn px-3 py-1.5 rounded-md text-[#524F47] hover:text-[#111]';
+        });
+
+        if (currentMode === 'sync' && btnModeSync) btnModeSync.classList.add('active-sync');
+        if (currentMode === 'async' && btnModeAsync) btnModeAsync.classList.add('active-async');
+        if (currentMode === 'defer' && btnModeDefer) btnModeDefer.classList.add('active-defer');
+      }
+
+      function renderTimelineTracks() {
+        if (!trackParser || !trackNetwork) return;
+
+        const config = TIMELINE_DATA[currentMode];
+
+        let parserHTML = '<div class="playhead-line" id="playhead-single"></div>';
+        config.parserBlocks.forEach(block => {
+          const width = block.end - block.start;
+          const bgClass = block.type === 'blocked' ? 'block-blocked' : 'block-parse';
+          parserHTML += `
+            <div class="timeline-block ${bgClass}" style="left: ${block.start}%; width: ${width}%;">
+              ${block.label}
+            </div>
+          `;
+        });
+        trackParser.innerHTML = parserHTML;
+
+        let networkHTML = '';
+        config.networkBlocks.forEach(block => {
+          const width = block.end - block.start;
+          let bgClass = 'block-fetch';
+          if (block.type === 'exec-sync') bgClass = 'block-exec-sync';
+          if (block.type === 'exec-async') bgClass = 'block-exec-async';
+          if (block.type === 'exec-defer') bgClass = 'block-exec-defer';
+
+          networkHTML += `
+            <div class="timeline-block ${bgClass}" style="left: ${block.start}%; width: ${width}%;">
+              ${block.label}
+            </div>
+          `;
+        });
+        trackNetwork.innerHTML = networkHTML;
+      }
+
+      function renderCompareTracks() {
+        const modes = ['sync', 'async', 'defer'];
+        modes.forEach(m => {
+          const track = document.getElementById(`compare-track-${m}`);
+          if (!track) return;
+
+          const config = TIMELINE_DATA[m];
+          let html = `<div class="playhead-line" id="playhead-compare-${m}"></div>`;
+
+          config.parserBlocks.forEach(b => {
+            const bg = b.type === 'blocked' ? 'block-blocked' : 'block-parse';
+            html += `<div class="timeline-block ${bg}" style="left: ${b.start}%; width: ${b.end - b.start}%;">${b.label}</div>`;
+          });
+
+          config.networkBlocks.forEach(b => {
+            let bg = 'block-fetch';
+            if (b.type === 'exec-sync') bg = 'block-exec-sync';
+            if (b.type === 'exec-async') bg = 'block-exec-async';
+            if (b.type === 'exec-defer') bg = 'block-exec-defer';
+            html += `<div class="timeline-block ${bg}" style="left: ${b.start}%; width: ${b.end - b.start}%; opacity: 0.85;">${b.label}</div>`;
+          });
+
+          track.innerHTML = html;
+        });
+      }
+
+      function togglePlay() {
+        if (isPlaying) {
+          pauseSimulation();
+        } else {
+          startSimulation();
+        }
+      }
+
+      function startSimulation() {
+        if (currentTime >= 100) currentTime = 0;
+        isPlaying = true;
+        if (playIcon) playIcon.innerText = '⏸';
+        if (playText) playText.innerText = 'Pause';
+        lastTimestamp = null;
+        animationFrameId = requestAnimationFrame(stepAnimation);
+      }
+
+      function pauseSimulation() {
+        isPlaying = false;
+        if (playIcon) playIcon.innerText = '▶';
+        if (playText) playText.innerText = 'Play Simulation';
+        if (animationFrameId !== null) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        }
+      }
+
+      function resetSimulation() {
+        pauseSimulation();
+        updateTimePosition(0);
+      }
+
+      function stepAnimation(timestamp) {
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const delta = timestamp - lastTimestamp;
+        lastTimestamp = timestamp;
+
+        const increment = (delta / 3000) * 100 * playbackSpeed;
+        currentTime += increment;
+
+        if (currentTime >= 100) {
+          currentTime = 100;
+          updateTimePosition(100);
+          pauseSimulation();
+          return;
+        }
+
+        updateTimePosition(currentTime);
+        if (isPlaying) {
+          animationFrameId = requestAnimationFrame(stepAnimation);
+        }
+      }
+
+      function updateTimePosition(time) {
+        currentTime = Math.min(100, Math.max(0, time));
+
+        if (simScrubber) simScrubber.value = currentTime.toString();
+        if (simTimeDisplay) simTimeDisplay.innerText = `${Math.round(currentTime * 10)} ms`;
+
+        const playhead = document.getElementById('playhead-single');
+        if (playhead) playhead.style.left = `${currentTime}%`;
+
+        ['sync', 'async', 'defer'].forEach(m => {
+          const ph = document.getElementById(`playhead-compare-${m}`);
+          if (ph) ph.style.left = `${currentTime}%`;
+        });
+
+        updateStatusExplanation(currentTime);
+      }
+
+      function updateStatusExplanation(time) {
+        const config = TIMELINE_DATA[currentMode];
+        
+        let activeStep = config.steps[0];
+        for (let i = 0; i < config.steps.length; i++) {
+          if (time >= config.steps[i].time) {
+            activeStep = config.steps[i];
+          }
+        }
+
+        if (simStatusTitle) simStatusTitle.innerText = activeStep.title;
+        if (simStatusDesc) simStatusDesc.innerText = activeStep.desc;
+
+        if (parserStateBadge) {
+          const isBlocked = config.parserBlocks.some(b => b.type === 'blocked' && time >= b.start && time < b.end);
+          if (isBlocked) {
+            parserStateBadge.innerText = '🛑 Parser Frozen';
+            parserStateBadge.className = 'font-mono-code text-[11px] text-[#C24E38] font-bold';
+          } else {
+            parserStateBadge.innerText = '✓ Parsing DOM...';
+            parserStateBadge.className = 'font-mono-code text-[11px] text-[#2E6B3B]';
+          }
+        }
+
+        if (networkStateBadge) {
+          const isExec = config.networkBlocks.some(b => b.type.startsWith('exec') && time >= b.start && time < b.end);
+          const isFetch = config.networkBlocks.some(b => b.type === 'fetch' && time >= b.start && time < b.end);
+
+          if (isExec) {
+            networkStateBadge.innerText = '⚡ Executing JS';
+            networkStateBadge.className = 'font-mono-code text-[11px] text-[#2E568A] font-bold';
+          } else if (isFetch) {
+            networkStateBadge.innerText = '🌐 Downloading Script';
+            networkStateBadge.className = 'font-mono-code text-[11px] text-[#827E73]';
+          } else {
+            networkStateBadge.innerText = 'Idle';
+            networkStateBadge.className = 'font-mono-code text-[11px] text-[#827E73]';
+          }
+        }
+      }
+
+      // Wizard Logic
+      let wizardAnswers = { q1: 'yes', q2: 'yes', q3: 'no' };
+
+      function initWizard() {
+        const btns = document.querySelectorAll('.wiz-btn');
+        btns.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const target = e.currentTarget;
+            const question = target.getAttribute('data-q');
+            const value = target.getAttribute('data-val') || 'no';
+
+            const parent = target.parentElement;
+            if (parent) {
+              parent.querySelectorAll('.wiz-btn').forEach(b => {
+                b.classList.remove('border-[#201F1D]', 'bg-[#FAF8F3]', 'font-bold');
+                b.classList.add('border-[#DCD6C8]', 'bg-white');
+              });
+            }
+
+            target.classList.add('border-[#201F1D]', 'bg-[#FAF8F3]', 'font-bold');
+
+            wizardAnswers[question] = value;
+            evaluateWizard();
+          });
+        });
+
+        const copyBtn = document.getElementById('wiz-copy-btn');
+        copyBtn?.addEventListener('click', () => {
+          const snippet = document.getElementById('wiz-code-snippet')?.innerText || '';
+          navigator.clipboard.writeText(snippet).then(() => {
+            if (copyBtn) {
+              copyBtn.innerText = 'Copied! ✓';
+              setTimeout(() => { copyBtn.innerText = 'Copy Snippet'; }, 2000);
+            }
+          });
+        });
+
+        evaluateWizard();
+      }
+
+      function evaluateWizard() {
+        const resultCard = document.getElementById('wizard-result');
+        const badge = document.getElementById('wiz-badge');
+        const title = document.getElementById('wiz-title');
+        const rationale = document.getElementById('wiz-rationale');
+        const codeSnippet = document.getElementById('wiz-code-snippet');
+
+        if (!resultCard || !badge || !title || !rationale || !codeSnippet) return;
+
+        if (wizardAnswers.q3 === 'yes') {
+          badge.innerText = '<script type="module" src="/en/defer-vs-async/app.js">';
+          badge.className = 'font-mono-code text-xs px-2.5 py-0.5 rounded bg-[#D2E2F0] text-[#2E568A] font-semibold border border-[#B0CBE0]';
+          title.innerHTML = 'Use <code class="font-mono-code text-[#2E568A]">type="module"</code>';
+          rationale.innerText = 'ES Modules automatically load asynchronously and defer execution until the DOM is fully parsed. No additional attributes are needed unless you want async behavior.';
+          codeSnippet.innerText = '<script type="module" src="/en/defer-vs-async/main.js"><\/script>';
+        } else if (wizardAnswers.q1 === 'no' && wizardAnswers.q2 === 'no') {
+          badge.innerText = '<script async src="/en/defer-vs-async/tracker.js">';
+          badge.className = 'font-mono-code text-xs px-2.5 py-0.5 rounded bg-[#D5E8D8] text-[#2E6B3B] font-semibold border border-[#B3D6B9]';
+          title.innerHTML = 'Use <code class="font-mono-code text-[#2E6B3B]">async</code> in the <code class="font-mono-code">&lt;head&gt;</code>';
+          rationale.innerText = 'Since your script doesn\'t touch the DOM and works independently of other scripts, async allows it to execute as fast as possible without holding up your application setup.';
+          codeSnippet.innerText = '<script async src="/en/defer-vs-async/analytics.js"><\/script>';
+        } else {
+          badge.innerText = '<script defer src="/en/defer-vs-async/app.js">';
+          badge.className = 'font-mono-code text-xs px-2.5 py-0.5 rounded bg-[#D2E2F0] text-[#2E568A] font-semibold border border-[#B0CBE0]';
+          title.innerHTML = 'Use <code class="font-mono-code text-[#2E568A]">defer</code> in the <code class="font-mono-code">&lt;head&gt;</code>';
+          rationale.innerText = 'Ideal for main application logic. Downloads in parallel without blocking HTML parsing, guarantees full DOM availability, and maintains script execution order.';
+          codeSnippet.innerText = '<script defer src="/en/defer-vs-async/app.js"><\/script>';
+        }
+      }
+
+      // Console Sandbox
+      const SANDBOX_PRESETS = {
+        sync: {
+          code: `<!DOCTYPE html>\n<html>\n<head>\n  <!-- Standard synchronous script blocks parser -->\n  <script src="/en/defer-vs-async/legacy-analytics.js"><\/script>\n  <script src="/en/defer-vs-async/app-ui.js"><\/script>\n<\/head>\n<body>\n  <h1 id="title">Page Title<\/h1>\n<\/body>\n<\/html>`,
+          logs: [
+            { delay: 0, text: '🌐 [0ms] HTML Parser started reading document', color: '#A8A296' },
+            { delay: 120, text: '🛑 [120ms] Parser BLOCKED by <script src="/en/defer-vs-async/legacy-analytics.js"> in <head>', color: '#E58A7B' },
+            { delay: 350, text: '⚡ [350ms] legacy-analytics.js loaded & executed', color: '#E58A7B' },
+            { delay: 370, text: '🛑 [370ms] Parser BLOCKED by <script src="/en/defer-vs-async/app-ui.js"> in <head>', color: '#E58A7B' },
+            { delay: 600, text: '⚡ [600ms] app-ui.js loaded & executed', color: '#E58A7B' },
+            { delay: 650, text: '🏗️ [650ms] DOM elements parsed (<h1> initialized)', color: '#88C090' },
+            { delay: 680, text: '📄 [680ms] DOMContentLoaded event fired', color: '#81A1C1' }
+          ]
+        },
+
+        async: {
+          code: `<!DOCTYPE html>\n<html>\n<head>\n  <script async src="/en/defer-vs-async/analytics.js"><\/script>\n  <script async src="/en/defer-vs-async/ads-tracker.js"><\/script>\n<\/head>\n<body>\n  <h1 id="title">Page Title<\/h1>\n<\/body>\n<\/html>`,
+          logs: [
+            { delay: 0, text: '🌐 [0ms] HTML Parser started reading document', color: '#A8A296' },
+            { delay: 50, text: '🚀 [50ms] Background fetch initiated for analytics.js & ads-tracker.js', color: '#A8A296' },
+            { delay: 180, text: '🏗️ [180ms] HTML parsing continues smoothly to 60%', color: '#88C090' },
+            { delay: 240, text: '⚡ [240ms] ads-tracker.js finished download first -> EXECUTED IMMEDIATELY!', color: '#88C090' },
+            { delay: 380, text: '⚡ [380ms] analytics.js finished download -> EXECUTED IMMEDIATELY!', color: '#88C090' },
+            { delay: 450, text: '📄 [450ms] HTML parsing complete -> DOMContentLoaded fired', color: '#81A1C1' }
+          ]
+        },
+
+        defer: {
+          code: `<!DOCTYPE html>\n<html>\n<head>\n  <script defer src="/en/defer-vs-async/vendor-lib.js"><\/script>\n  <script defer src="/en/defer-vs-async/app-main.js"><\/script>\n<\/head>\n<body>\n  <h1 id="title">Page Title<\/h1>\n<\/body>\n<\/html>`,
+          logs: [
+            { delay: 0, text: '🌐 [0ms] HTML Parser started reading document', color: '#A8A296' },
+            { delay: 40, text: '🚀 [40ms] Background fetches started for vendor-lib.js & app-main.js', color: '#A8A296' },
+            { delay: 200, text: '🏗️ [200ms] HTML parsing completed 100% uninterrupted! Full DOM ready.', color: '#81A1C1' },
+            { delay: 280, text: '📦 [280ms] Download ready. Executing deferred script 1: vendor-lib.js', color: '#81A1C1' },
+            { delay: 360, text: '🚀 [360ms] Executing deferred script 2: app-main.js (Document order preserved)', color: '#81A1C1' },
+            { delay: 400, text: '📄 [400ms] DOMContentLoaded event fired!', color: '#88C090' }
+          ]
+        },
+
+        mixed: {
+          code: `<!DOCTYPE html>\n<html>\n<head>\n  <script async src="/en/defer-vs-async/google-analytics.js"><\/script>\n  <script defer src="/en/defer-vs-async/react-app.js"><\/script>\n<\/head>\n<body>\n  <div id="root"><\/div>\n<\/body>\n<\/html>`,
+          logs: [
+            { delay: 0, text: '🌐 [0ms] HTML Parser started reading document', color: '#A8A296' },
+            { delay: 30, text: '🚀 [30ms] Both scripts fetching in parallel background threads', color: '#A8A296' },
+            { delay: 180, text: '⚡ [180ms] google-analytics.js (async) fetched -> Executed in background', color: '#88C090' },
+            { delay: 250, text: '🏗️ [250ms] HTML Parser reaches end of body (DOM Tree built)', color: '#81A1C1' },
+            { delay: 320, text: '⚡ [320ms] react-app.js (defer) executed safely with full DOM context', color: '#81A1C1' },
+            { delay: 350, text: '📄 [350ms] DOMContentLoaded fired -> App initialized successfully', color: '#88C090' }
+          ]
+        }
+      };
+
+      let sandboxTimeoutIds = [];
+
+      function initSandbox() {
+        const presetSelect = document.getElementById('sandbox-preset');
+        const runBtn = document.getElementById('sandbox-run-btn');
+        const clearBtn = document.getElementById('sandbox-clear-btn');
+
+        presetSelect?.addEventListener('change', () => {
+          updateSandboxCodeView(presetSelect.value);
+        });
+
+        runBtn?.addEventListener('click', () => {
+          runSandboxSimulation(presetSelect.value);
+        });
+
+        clearBtn?.addEventListener('click', clearSandboxConsole);
+
+        updateSandboxCodeView('defer');
+      }
+
+      function updateSandboxCodeView(presetKey) {
+        const codeView = document.getElementById('sandbox-code-view');
+        const preset = SANDBOX_PRESETS[presetKey] || SANDBOX_PRESETS.defer;
+        if (codeView) {
+          codeView.textContent = preset.code;
+        }
+      }
+
+      function clearSandboxConsole() {
+        sandboxTimeoutIds.forEach(id => clearTimeout(id));
+        sandboxTimeoutIds = [];
+        const consoleOutput = document.getElementById('sandbox-console-output');
+        if (consoleOutput) {
+          consoleOutput.innerHTML = '<div class="text-[#666156] italic">[Console cleared. Click "Simulate Page Load" above]</div>';
+        }
+      }
+
+      function runSandboxSimulation(presetKey) {
+        clearSandboxConsole();
+        const consoleOutput = document.getElementById('sandbox-console-output');
+        if (!consoleOutput) return;
+
+        consoleOutput.innerHTML = '';
+        const preset = SANDBOX_PRESETS[presetKey] || SANDBOX_PRESETS.defer;
+
+        preset.logs.forEach(log => {
+          const timeoutId = window.setTimeout(() => {
+            const logDiv = document.createElement('div');
+            logDiv.style.color = log.color;
+            logDiv.className = 'font-mono-code text-xs leading-relaxed transition-all duration-150';
+            logDiv.innerText = log.text;
+            consoleOutput.appendChild(logDiv);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+          }, log.delay);
+
+          sandboxTimeoutIds.push(timeoutId);
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initSimulator();
+        initWizard();
+        initSandbox();
+      });</script> </div><div class="breadcrumbs">
+<span><a title="Go to the SEO - Search Engine Optimization Category archives." href="/en/seo-search-engine-optimization-en/" class="taxonomy category"><span>SEO - Search Engine Optimization</span></a></span> &gt; <span><span class="post post-post current-item">Defer vs Async</span></span></div><div class="publish-container">
+<i class="ad-info">Advertisement</i><div class="publishins"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5581015881313741"
+						 crossorigin="anonymous"></script> <ins class="adsbygoogle" style="display:block" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-5581015881313741" data-ad-slot="5758420101" data-full-width-responsive="false">
+</ins> <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> </div><i class="ad-info">Continue Reading Below</i></div>
+<span style="display: block; margin-top: 20px; font-size: 20px; font-weight: 600;">
+Related SEO Topics
+</span><div id="related-seo-topics" class="row"><div class="col-md-6" style="padding: 10px; margin-top: 30px;">
+<a href="/en/ogp-open-graph-protocol/" style="color: #000 !important; text-decoration: none;"><div class="row"><div class="col-md-6 col-4">
+<img width="300" height="200" src="/wp-content/uploads/ogp-300x200.png.webp" class="attachment-medium size-medium wp-post-image" alt="Open Graph Protocol" srcset="/wp-content/uploads/ogp-300x200.png.webp 300w, /wp-content/uploads/ogp.png.webp 640w" sizes="(max-width: 300px) 100vw, 300px"></div><div class="col-md-6 col-8" style="padding-left: 15px;">
+<span style="display: block; font-size: 16px; font-weight: 500; min-height: 50px;">What is Open Graph Protocol (OGP)?</span><div style="display: flex; position: absolute; bottom: 0;">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24">
+<path d="M15 														 12c0 														 1.654-1.346 														 3-3 														 3s-3-1.346-3-3 1.346-3 3-3 3 1.346 3 3zm9-.449s-4.252 														 8.449-11.985 8.449c-7.18 0-12.015-8.449-12.015-8.449s4.446-7.551 														 12.015-7.551c7.694 0 11.985 7.551 11.985 														 7.551zm-7 .449c0-2.757-2.243-5-5-5s-5 2.243-5 5 														 2.243 5 5 5 5-2.243 5-5z"></path>
+</svg>
+<span style="margin: auto 0; margin-left: 5px;">2665</span></div></div></div>
+</a></div><div class="col-md-6" style="padding: 10px; margin-top: 30px;">
+<a href="/en/google-extended-user-agent-bot/" style="color: #000 !important; text-decoration: none;"><div class="row"><div class="col-md-6 col-4">
+<img width="300" height="125" src="/wp-content/uploads/google-extended-user-agent-300x125.png.webp" class="attachment-medium size-medium wp-post-image" alt="Google Extended User Agent" srcset="/wp-content/uploads/google-extended-user-agent-300x125.png.webp 300w, /wp-content/uploads/google-extended-user-agent-1024x427.png.webp 1024w, /wp-content/uploads/google-extended-user-agent-150x63.png.webp 150w, /wp-content/uploads/google-extended-user-agent-768x320.png.webp 768w, /wp-content/uploads/google-extended-user-agent-1536x640.png.webp 1536w, /wp-content/uploads/google-extended-user-agent-2048x853.png.webp 2048w, /wp-content/uploads/google-extended-user-agent-1568x653.png.webp 1568w, /wp-content/uploads/google-extended-user-agent-400x167.png.webp 400w" sizes="(max-width: 300px) 100vw, 300px"></div><div class="col-md-6 col-8" style="padding-left: 15px;">
+<span style="display: block; font-size: 16px; font-weight: 500; min-height: 50px;">Google Extended User-Agent Bot</span><div style="display: flex; position: absolute; bottom: 0;">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24">
+<path d="M15 														 12c0 														 1.654-1.346 														 3-3 														 3s-3-1.346-3-3 1.346-3 3-3 3 1.346 3 3zm9-.449s-4.252 														 8.449-11.985 8.449c-7.18 0-12.015-8.449-12.015-8.449s4.446-7.551 														 12.015-7.551c7.694 0 11.985 7.551 11.985 														 7.551zm-7 .449c0-2.757-2.243-5-5-5s-5 2.243-5 5 														 2.243 5 5 5 5-2.243 5-5z"></path>
+</svg>
+<span style="margin: auto 0; margin-left: 5px;">1848</span></div></div></div>
+</a></div><div class="col-md-6" style="padding: 10px; margin-top: 30px;">
+<a href="/en/search-console-change-of-address-tool/" style="color: #000 !important; text-decoration: none;"><div class="row"><div class="col-md-6 col-4"></div><div class="col-md-6 col-8" style="padding-left: 15px;">
+<span style="display: block; font-size: 16px; font-weight: 500; min-height: 50px;">Search Console Change of Address Tool</span><div style="display: flex; position: absolute; bottom: 0;">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24">
+<path d="M15 														 12c0 														 1.654-1.346 														 3-3 														 3s-3-1.346-3-3 1.346-3 3-3 3 1.346 3 3zm9-.449s-4.252 														 8.449-11.985 8.449c-7.18 0-12.015-8.449-12.015-8.449s4.446-7.551 														 12.015-7.551c7.694 0 11.985 7.551 11.985 														 7.551zm-7 .449c0-2.757-2.243-5-5-5s-5 2.243-5 5 														 2.243 5 5 5 5-2.243 5-5z"></path>
+</svg>
+<span style="margin: auto 0; margin-left: 5px;">1683</span></div></div></div>
+</a></div><div class="col-md-6" style="padding: 10px; margin-top: 30px;">
+<a href="/en/site-names-website-structured-data/" style="color: #000 !important; text-decoration: none;"><div class="row"><div class="col-md-6 col-4">
+<img width="300" height="125" src="/wp-content/uploads/google-site-names-300x125.png.webp" class="attachment-medium size-medium wp-post-image" alt="Google Site Names" loading="lazy" srcset="/wp-content/uploads/google-site-names-300x125.png.webp 300w, /wp-content/uploads/google-site-names-150x63.png.webp 150w, /wp-content/uploads/google-site-names-768x320.png.webp 768w, /wp-content/uploads/google-site-names-400x167.png.webp 400w, /wp-content/uploads/google-site-names.png 1000w" sizes="auto, (max-width: 300px) 100vw, 300px"></div><div class="col-md-6 col-8" style="padding-left: 15px;">
+<span style="display: block; font-size: 16px; font-weight: 500; min-height: 50px;">Site Names</span><div style="display: flex; position: absolute; bottom: 0;">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24">
+<path d="M15 														 12c0 														 1.654-1.346 														 3-3 														 3s-3-1.346-3-3 1.346-3 3-3 3 1.346 3 3zm9-.449s-4.252 														 8.449-11.985 8.449c-7.18 0-12.015-8.449-12.015-8.449s4.446-7.551 														 12.015-7.551c7.694 0 11.985 7.551 11.985 														 7.551zm-7 .449c0-2.757-2.243-5-5-5s-5 2.243-5 5 														 2.243 5 5 5 5-2.243 5-5z"></path>
+</svg>
+<span style="margin: auto 0; margin-left: 5px;">1525</span></div></div></div>
+</a></div><div class="col-md-6" style="padding: 10px; margin-top: 30px;">
+<a href="/en/http-status-codes/" style="color: #000 !important; text-decoration: none;"><div class="row"><div class="col-md-6 col-4">
+<img width="300" height="200" src="/wp-content/uploads/http-status-codes-300x200.png.webp" class="attachment-medium size-medium wp-post-image" alt="HTTP Status Codes" loading="lazy" srcset="/wp-content/uploads/http-status-codes-300x200.png.webp 300w, /wp-content/uploads/http-status-codes.png.webp 640w" sizes="auto, (max-width: 300px) 100vw, 300px"></div><div class="col-md-6 col-8" style="padding-left: 15px;">
+<span style="display: block; font-size: 16px; font-weight: 500; min-height: 50px;">HTTP Status Codes</span><div style="display: flex; position: absolute; bottom: 0;">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24">
+<path d="M15 														 12c0 														 1.654-1.346 														 3-3 														 3s-3-1.346-3-3 1.346-3 3-3 3 1.346 3 3zm9-.449s-4.252 														 8.449-11.985 8.449c-7.18 0-12.015-8.449-12.015-8.449s4.446-7.551 														 12.015-7.551c7.694 0 11.985 7.551 11.985 														 7.551zm-7 .449c0-2.757-2.243-5-5-5s-5 2.243-5 5 														 2.243 5 5 5 5-2.243 5-5z"></path>
+</svg>
+<span style="margin: auto 0; margin-left: 5px;">1492</span></div></div></div>
+</a></div><div class="col-md-6" style="padding: 10px; margin-top: 30px;">
+<a href="/en/how-to-use-faq-structured-data/" style="color: #000 !important; text-decoration: none;"><div class="row"><div class="col-md-6 col-4">
+<img width="300" height="200" src="/wp-content/uploads/faq-structured-data-300x200.png.webp" class="attachment-medium size-medium wp-post-image" alt="FAQ Structured Data" loading="lazy" srcset="/wp-content/uploads/faq-structured-data-300x200.png.webp 300w, /wp-content/uploads/faq-structured-data.png.webp 640w" sizes="auto, (max-width: 300px) 100vw, 300px"></div><div class="col-md-6 col-8" style="padding-left: 15px;">
+<span style="display: block; font-size: 16px; font-weight: 500; min-height: 50px;">How To Use FAQ Structured Data</span><div style="display: flex; position: absolute; bottom: 0;">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24">
+<path d="M15 														 12c0 														 1.654-1.346 														 3-3 														 3s-3-1.346-3-3 1.346-3 3-3 3 1.346 3 3zm9-.449s-4.252 														 8.449-11.985 8.449c-7.18 0-12.015-8.449-12.015-8.449s4.446-7.551 														 12.015-7.551c7.694 0 11.985 7.551 11.985 														 7.551zm-7 .449c0-2.757-2.243-5-5-5s-5 2.243-5 5 														 2.243 5 5 5 5-2.243 5-5z"></path>
+</svg>
+<span style="margin: auto 0; margin-left: 5px;">1359</span></div></div></div>
+</a></div><div class="col-md-6" style="padding: 10px; margin-top: 30px;">
+<a href="/en/backlink-checker-tools/" style="color: #000 !important; text-decoration: none;"><div class="row"><div class="col-md-6 col-4">
+<img width="300" height="125" src="/wp-content/uploads/backlink-checker-tools-300x125.png.webp" class="attachment-medium size-medium wp-post-image" alt="Backlink Checker Tool" loading="lazy" srcset="/wp-content/uploads/backlink-checker-tools-300x125.png.webp 300w, /wp-content/uploads/backlink-checker-tools-1024x427.png.webp 1024w, /wp-content/uploads/backlink-checker-tools-150x63.png.webp 150w, /wp-content/uploads/backlink-checker-tools-768x320.png.webp 768w, /wp-content/uploads/backlink-checker-tools-400x167.png.webp 400w, /wp-content/uploads/backlink-checker-tools.png.webp 1200w" sizes="auto, (max-width: 300px) 100vw, 300px"></div><div class="col-md-6 col-8" style="padding-left: 15px;">
+<span style="display: block; font-size: 16px; font-weight: 500; min-height: 50px;">Backlink Checker Tools</span><div style="display: flex; position: absolute; bottom: 0;">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24">
+<path d="M15 														 12c0 														 1.654-1.346 														 3-3 														 3s-3-1.346-3-3 1.346-3 3-3 3 1.346 3 3zm9-.449s-4.252 														 8.449-11.985 8.449c-7.18 0-12.015-8.449-12.015-8.449s4.446-7.551 														 12.015-7.551c7.694 0 11.985 7.551 11.985 														 7.551zm-7 .449c0-2.757-2.243-5-5-5s-5 2.243-5 5 														 2.243 5 5 5 5-2.243 5-5z"></path>
+</svg>
+<span style="margin: auto 0; margin-left: 5px;">1310</span></div></div></div>
+</a></div><div class="col-md-6" style="padding: 10px; margin-top: 30px;">
+<a href="/en/google-algorithms/" style="color: #000 !important; text-decoration: none;"><div class="row"><div class="col-md-6 col-4">
+<img width="300" height="125" src="/wp-content/uploads/google-algorithms-300x125.png.webp" class="attachment-medium size-medium wp-post-image" alt="Google Algorithms" loading="lazy" srcset="/wp-content/uploads/google-algorithms-300x125.png.webp 300w, /wp-content/uploads/google-algorithms-1024x427.png.webp 1024w, /wp-content/uploads/google-algorithms-150x63.png.webp 150w, /wp-content/uploads/google-algorithms-768x320.png.webp 768w, /wp-content/uploads/google-algorithms-400x167.png.webp 400w, /wp-content/uploads/google-algorithms.png.webp 1200w" sizes="auto, (max-width: 300px) 100vw, 300px"></div><div class="col-md-6 col-8" style="padding-left: 15px;">
+<span style="display: block; font-size: 16px; font-weight: 500; min-height: 50px;">Google Algorithms</span><div style="display: flex; position: absolute; bottom: 0;">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24">
+<path d="M15 														 12c0 														 1.654-1.346 														 3-3 														 3s-3-1.346-3-3 1.346-3 3-3 3 1.346 3 3zm9-.449s-4.252 														 8.449-11.985 8.449c-7.18 0-12.015-8.449-12.015-8.449s4.446-7.551 														 12.015-7.551c7.694 0 11.985 7.551 11.985 														 7.551zm-7 .449c0-2.757-2.243-5-5-5s-5 2.243-5 5 														 2.243 5 5 5 5-2.243 5-5z"></path>
+</svg>
+<span style="margin: auto 0; margin-left: 5px;">1286</span></div></div></div>
+</a></div></div></div><div id="page-sidebar" class="col-md-3 sidebar"><style>@media (min-width:768px) {#page-guideline span {padding: 0 1rem; font-size: 20px; font-weight: bold;}} @media (max-width:768px) {#page-guideline {margin-top: 2rem;} #page-guideline span {padding: 0 1rem; font-size: 20px; font-weight: bold;}} #page-guideline {padding: 1rem 0;} #page-guideline ul{padding: 0 2rem;} #page-guideline ul li {list-style: disc; margin: 0.75rem 0; font-size: 14px;} #page-guideline ul li ul {padding: 0 0 0 1rem; box-shadow: none; display: block;} #page-guideline ul li ul li {list-style: circle;} #page-guideline ul li ul li ul li {list-style: unset; margin: 5px 0;}</style><div id="page-guideline" class="mb1"><div id="ez-toc-widget-container" class="ez-toc-widget-container ez-toc-v2_0_87 ez-toc-widget counter-hierarchy ez-toc-widget-container ez-toc-affix ez-toc-widget-direction">
+<span class="ez-toc-title">Table of Contents</span><nav><ul class="ez-toc-list ez-toc-list-level-1"><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-1" href="#understanding-async-defer">Understanding async &amp; defer</a></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-2" href="#browser-execution-timeline">Browser Execution Timeline</a></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-3" href="#side-by-side-behavior-matrix">Side-by-Side Behavior Matrix</a></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-4" href="#which-attribute-should-you-use">Which attribute should you use?</a></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-5" href="#devtools-execution-sandbox">DevTools Execution Sandbox</a></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-6" href="#edge-cases-modern-rules">Edge Cases &amp; Modern Rules</a><ul class="ez-toc-list-level-3"><li class="ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-7" href="#inline-scripts-ignore-async-defer">Inline Scripts Ignore async &amp; defer</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-8" href="#es-modules-default-to-defer-automatically">ES Modules Default to defer Automatically</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-9" href="#dynamic-scripts-documentcreateelement-default-to-async">Dynamic Scripts (document.createElement) Default to async</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-10" href="#impact-on-core-web-vitals-inp-lcp-fcp">Impact on Core Web Vitals (INP, LCP, FCP)</a></li></ul></li></ul></nav></div></div><div class="last-shared">
+<span id="last-shared-title">Last Shared</span><div class="line"></div>
+<a href="/en/google-search-console-data-anomalies-august-13-2026-logging-errors/"><div class="row"><div class="col-12">
+<span class="last-shared-item">Google Search Console Data Anomalies: August 13, 2026 Logging Errors</span></div></div>
+</a>
+<a href="/en/cloudflares-plan-for-a-fairer-agentic-internet/"><div class="row"><div class="col-12">
+<span class="last-shared-item">Cloudflare’s Vision for a Fairer Agentic Internet</span></div></div>
+</a>
+<a href="/en/defer-vs-async/"><div class="row"><div class="col-12">
+<span class="last-shared-item">Defer vs Async</span></div></div>
+</a>
+<a href="/en/programmatic-seo/"><div class="row"><div class="col-12">
+<span class="last-shared-item">Programmatic SEO</span></div></div>
+</a>
+<a href="/en/google-search-console-introduces-platform-property/"><div class="row"><div class="col-12">
+<span class="last-shared-item">Google Search Console Introduces Platform Property</span></div></div>
+</a>
+<a href="/en/google-announced-search-generative-ai-reports-in-search-console/"><div class="row"><div class="col-12">
+<span class="last-shared-item">Google Announced Search Generative AI Reports in Search Console</span></div></div>
+</a>
+<a href="/en/google-brings-preferred-sources-in-ai-search/"><div class="row"><div class="col-12">
+<span class="last-shared-item">Google Brings Preferred Sources in AI Search</span></div></div>
+</a>
+<a href="/en/ask-com-shuts-down-after-30-years/"><div class="row"><div class="col-12">
+<span class="last-shared-item">Ask.com Shuts Down After 30 Years</span></div></div>
+</a>
+<a href="/en/how-to-become-a-preferred-source-on-google/"><div class="row"><div class="col-12">
+<span class="last-shared-item">How to Become a “Preferred Source” on Google: A New Way to Build Reader Loyalty</span></div></div>
+</a>
+<a href="/en/new-google-spam-policy-cracking-down-on-back-button-hijacking/"><div class="row"><div class="col-12">
+<span class="last-shared-item">New Google Spam Policy: Cracking Down on “Back Button Hijacking”</span></div></div>
+</a></div></div></div></div><style>footer {background-color: #000; margin-top: 3rem; padding: 30px 0 150px 0;} 
+	.footer-column {-ms-flex: 0 0 25%; flex: 0 0 25%; max-width: 25%; padding: 0 10px;}
+	#footer-logo-container {display: flex; padding: 1rem 0;} 
+	#footer-logo-container hr { height: 73px; margin: 0; border: 1px solid #fff;} 
+	#footer-logo {width: 130px; display: block;} 
+	footer li {line-height: 2; font-size: 14px;} 
+	footer a {color: #fff !important;} 
+	.footer-title {color: #fff; font-size: 18px; margin: 35px 0 15px 0; display: block; font-weight: 600;}
+	#mail-container {margin-top: 2.5rem;} 
+	#mail-address::before {content: url(/wp-content/themes/jte/icons/mail-icon.svg); position: absolute; left: 0;} 
+	#mail-address { position: relative; padding-left: 2.5rem; line-height: 1.5; color: #fff; }
+	@media (max-width: 768px) { 
+		footer { padding: 48px 0 200px 0; }
+		footer div.row {display: block;}
+		.footer-column {max-width: 100%; text-align: center;}
+		#footer-logo-container { justify-content: center; } 
+		#footer-logo { width: 90px; } 
+		#footer-logo-container hr { height: 55px; }
+		#mail-container { display: flex; justify-content: center; } }</style><footer><div class="row"><div id="footer-logo-container" class="footer-column">
+<a href="/en/" aria-label="Junior to Expert">
+<svg id="footer-logo" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 1920 1080">
+<g class="nc-icon-wrapper" fill="#ffffff">
+<g fill="#ffffff">
+<path d="M1092.52 727.44V621h279.67V462.84h-279.67v-97H1423V207.65H805v447.29c0 54.61-22.6 82.86-56.5 82.86-58.38 0-58.38-76.27-58.38-146.9H492.41C474.64 793 565.62 902.07 758.84 903.5v.5h677v-18.36h.34v-158.2z"></path>
+<circle cx="579.43" cy="272.1" r="96.1" transform="rotate(-45 579.437 272.1)"></circle>
+<circle cx="579.43" cy="474.38" r="52.91" data-color="color-2"></circle>
+</g> </g> </svg>
+</a></div><div class="footer-column">
+<span class="footer-title">SEO Topics</span><ul><li><a href="/en/search-engines/">Search Engines</a></li><li><a href="/en/http-status-codes/">HTTP Status Codes</a></li><li><a href="/en/redirection-types-server-side-redirects-and-client-side-redirects/">Redirection Types</a></li><li><a href="/en/heatmap-tools/">Heatmap Tools</a></li><li><a href="/en/refine-google-search-google-search-techniques/">Google Search Techniques</a></li><li><a href="/en/seo-optimization-for-news-websites/">SEO for News Websites</a></li><li><a href="/en/website-migration-procedures/">Website Migration Procedures</a></li><li><a href="/en/trends-of-is-seo-dead/">Trends of “is SEO dead?”</a></li></ul></div><div class="footer-column">
+<span class="footer-title">Core Web Vitals</span><ul><li><a href="/en/what-is-largest-contentful-paint-lcp/">Largest Contentful Paints (LCP)</a></li></ul></div><div class="footer-column">
+<span class="footer-title">Google Algorithms</span><ul><li><a href="/en/google-algorithms/">All Algorithms</a></li><li><a href="/en/google-panda-algorithm/">Panda Algorithm</a></li><li><a href="/en/what-is-google-penguin-algorithm/">Penguin Algorithm</a></li><li><a href="/en/google-rankbrain-algorithm/">RankBrain</a></li></ul></div><div class="footer-column">
+<span class="footer-title">GEO Topics</span><ul><li><a href="/en/what-is-generative-engine-optimization-geo/">Generative Engine Optimization (GEO)</a></li><li><a href="/en/improving-google-search-results-with-generative-ai/">Generative AI</a></li></ul></div><div class="footer-column">
+<span class="footer-title">Structured Data (Schema.org)</span><ul><li><a href="/en/breadcrumb-structured-data/">Breadcrumb Structured Data</a></li><li><a href="/en/site-names-website-structured-data/">WebSite Structured Data</a></li><li><a href="/en/how-to-use-faq-structured-data/">FAQ Structured Data</a></li></ul></div><div class="footer-column"></div><div id="footer-contact" class="footer-column"><div id="mail-container">
+<a id="mail-address" href="mailto:juniortoexpert@gmail.com">juniortoexpert@gmail.com</a></div><div><ul id="menu-language-en" class="menu"><li id="nav-menu-item-12756" class="menu-item-even language-list menu-item-depth-0"><a href="#pll_switcher" class=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAMAAABBPP0LAAAAmVBMVEViZsViZMJiYrf9gnL8eWrlYkjgYkjZYkj8/PujwPybvPz4+PetraBEgfo+fvo3efkydfkqcvj8Y2T8UlL8Q0P8MzP9k4Hz8/Lu7u4DdPj9/VrKysI9fPoDc/EAZ7z7IiLHYkjp6ekCcOTk5OIASbfY/v21takAJrT5Dg6sYkjc3Nn94t2RkYD+y8KeYkjs/v7l5fz0dF22YkjWvcOLAAAAgElEQVR4AR2KNULFQBgGZ5J13KGGKvc/Cw1uPe62eb9+Jr1EUBFHSgxxjP2Eca6AfUSfVlUfBvm1Ui1bqafctqMndNkXpb01h5TLx4b6TIXgwOCHfjv+/Pz+5vPRw7txGWT2h6yO0/GaYltIp5PT1dEpLNPL/SdWjYjAAZtvRPgHJX4Xio+DSrkAAAAASUVORK5CYII=" alt="" width="16" height="11" style="width: 16px; height: 11px;"><span style="margin-left:0.3em;">English</span></a></li></ul></div></div></div></footer> <script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/jte/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}</script> <button id="sst-back-to-top" aria-label="Scroll to top" title="Scroll to top">⇧</button>
+<noscript>
+<iframe data-lazyloaded="1" src="about:blank" data-src="https://www.googletagmanager.com/ns.html?id=GTM-PDS64P5" height="0" width="0" style="display:none;visibility:hidden"></iframe><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PDS64P5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+</noscript>
+ <script id="sst-inline-script-js-after">document.addEventListener('DOMContentLoaded', function () {
+            const scrollBtn = document.getElementById('sst-back-to-top');
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 300) {
+                    scrollBtn.classList.add('sst-show');
+                } else {
+                    scrollBtn.classList.remove('sst-show');
+                }
+            });
+            scrollBtn.addEventListener('click', function () {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    
+//# sourceURL=sst-inline-script-js-after</script> <script id="pll_cookie_script-js-after">(function() {
+				var expirationDate = new Date();
+				expirationDate.setTime( expirationDate.getTime() + 31536000 * 1000 );
+				document.cookie = "pll_language=en; expires=" + expirationDate.toUTCString() + "; path=/; secure; SameSite=Lax";
+			}());
+
+//# sourceURL=pll_cookie_script-js-after</script> <script id="eztoc-anchor-fix-js" src="/wp-content/plugins/easy-table-of-contents/assets/js/toc-anchor-fix.js?ver=2.0.87"></script> <script>document.addEventListener("DOMContentLoaded", function () {
+    var footer = document.querySelector("footer");
+    if (footer) {
+      footer.addEventListener("click", function (e) {
+        var target = e.target.closest("a"); // capture <a> link inside footer
+        if (target) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: "footer_link_click",
+            click_text: target.innerText.trim(),
+            click_url: target.href,
+            page_path: window.location.pathname
+          });
+        }
+      });
+    }
+  });</script> <script>var toggleMenuBtn = document.getElementById('toggle-menu-btn'); var menuToggleBtn = document.getElementById('menu-toggle-box'); var menu = document.getElementById('menu'); var searchContainer = document.getElementById('search-container'); var socialMediaContainer = document.getElementById('social-media-container'); function toggleMenu() { menuToggleBtn.classList.toggle('open'); menu.classList.toggle('visible'); searchContainer.classList.toggle('visible'); socialMediaContainer.classList.toggle('visible'); }; toggleMenuBtn.addEventListener("click", toggleMenu, false);</script> <script data-no-optimize="1">window.lazyLoadOptions=Object.assign({},{threshold:300},window.lazyLoadOptions||{});!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):(t="undefined"!=typeof globalThis?globalThis:t||self).LazyLoad=e()}(this,function(){"use strict";function e(){return(e=Object.assign||function(t){for(var e=1;e<arguments.length;e++){var n,a=arguments[e];for(n in a)Object.prototype.hasOwnProperty.call(a,n)&&(t[n]=a[n])}return t}).apply(this,arguments)}function o(t){return e({},at,t)}function l(t,e){return t.getAttribute(gt+e)}function c(t){return l(t,vt)}function s(t,e){return function(t,e,n){e=gt+e;null!==n?t.setAttribute(e,n):t.removeAttribute(e)}(t,vt,e)}function i(t){return s(t,null),0}function r(t){return null===c(t)}function u(t){return c(t)===_t}function d(t,e,n,a){t&&(void 0===a?void 0===n?t(e):t(e,n):t(e,n,a))}function f(t,e){et?t.classList.add(e):t.className+=(t.className?" ":"")+e}function _(t,e){et?t.classList.remove(e):t.className=t.className.replace(new RegExp("(^|\\s+)"+e+"(\\s+|$)")," ").replace(/^\s+/,"").replace(/\s+$/,"")}function g(t){return t.llTempImage}function v(t,e){!e||(e=e._observer)&&e.unobserve(t)}function b(t,e){t&&(t.loadingCount+=e)}function p(t,e){t&&(t.toLoadCount=e)}function n(t){for(var e,n=[],a=0;e=t.children[a];a+=1)"SOURCE"===e.tagName&&n.push(e);return n}function h(t,e){(t=t.parentNode)&&"PICTURE"===t.tagName&&n(t).forEach(e)}function a(t,e){n(t).forEach(e)}function m(t){return!!t[lt]}function E(t){return t[lt]}function I(t){return delete t[lt]}function y(e,t){var n;m(e)||(n={},t.forEach(function(t){n[t]=e.getAttribute(t)}),e[lt]=n)}function L(a,t){var o;m(a)&&(o=E(a),t.forEach(function(t){var e,n;e=a,(t=o[n=t])?e.setAttribute(n,t):e.removeAttribute(n)}))}function k(t,e,n){f(t,e.class_loading),s(t,st),n&&(b(n,1),d(e.callback_loading,t,n))}function A(t,e,n){n&&t.setAttribute(e,n)}function O(t,e){A(t,rt,l(t,e.data_sizes)),A(t,it,l(t,e.data_srcset)),A(t,ot,l(t,e.data_src))}function w(t,e,n){var a=l(t,e.data_bg_multi),o=l(t,e.data_bg_multi_hidpi);(a=nt&&o?o:a)&&(t.style.backgroundImage=a,n=n,f(t=t,(e=e).class_applied),s(t,dt),n&&(e.unobserve_completed&&v(t,e),d(e.callback_applied,t,n)))}function x(t,e){!e||0<e.loadingCount||0<e.toLoadCount||d(t.callback_finish,e)}function M(t,e,n){t.addEventListener(e,n),t.llEvLisnrs[e]=n}function N(t){return!!t.llEvLisnrs}function z(t){if(N(t)){var e,n,a=t.llEvLisnrs;for(e in a){var o=a[e];n=e,o=o,t.removeEventListener(n,o)}delete t.llEvLisnrs}}function C(t,e,n){var a;delete t.llTempImage,b(n,-1),(a=n)&&--a.toLoadCount,_(t,e.class_loading),e.unobserve_completed&&v(t,n)}function R(i,r,c){var l=g(i)||i;N(l)||function(t,e,n){N(t)||(t.llEvLisnrs={});var a="VIDEO"===t.tagName?"loadeddata":"load";M(t,a,e),M(t,"error",n)}(l,function(t){var e,n,a,o;n=r,a=c,o=u(e=i),C(e,n,a),f(e,n.class_loaded),s(e,ut),d(n.callback_loaded,e,a),o||x(n,a),z(l)},function(t){var e,n,a,o;n=r,a=c,o=u(e=i),C(e,n,a),f(e,n.class_error),s(e,ft),d(n.callback_error,e,a),o||x(n,a),z(l)})}function T(t,e,n){var a,o,i,r,c;t.llTempImage=document.createElement("IMG"),R(t,e,n),m(c=t)||(c[lt]={backgroundImage:c.style.backgroundImage}),i=n,r=l(a=t,(o=e).data_bg),c=l(a,o.data_bg_hidpi),(r=nt&&c?c:r)&&(a.style.backgroundImage='url("'.concat(r,'")'),g(a).setAttribute(ot,r),k(a,o,i)),w(t,e,n)}function G(t,e,n){var a;R(t,e,n),a=e,e=n,(t=Et[(n=t).tagName])&&(t(n,a),k(n,a,e))}function D(t,e,n){var a;a=t,(-1<It.indexOf(a.tagName)?G:T)(t,e,n)}function S(t,e,n){var a;t.setAttribute("loading","lazy"),R(t,e,n),a=e,(e=Et[(n=t).tagName])&&e(n,a),s(t,_t)}function V(t){t.removeAttribute(ot),t.removeAttribute(it),t.removeAttribute(rt)}function j(t){h(t,function(t){L(t,mt)}),L(t,mt)}function F(t){var e;(e=yt[t.tagName])?e(t):m(e=t)&&(t=E(e),e.style.backgroundImage=t.backgroundImage)}function P(t,e){var n;F(t),n=e,r(e=t)||u(e)||(_(e,n.class_entered),_(e,n.class_exited),_(e,n.class_applied),_(e,n.class_loading),_(e,n.class_loaded),_(e,n.class_error)),i(t),I(t)}function U(t,e,n,a){var o;n.cancel_on_exit&&(c(t)!==st||"IMG"===t.tagName&&(z(t),h(o=t,function(t){V(t)}),V(o),j(t),_(t,n.class_loading),b(a,-1),i(t),d(n.callback_cancel,t,e,a)))}function $(t,e,n,a){var o,i,r=(i=t,0<=bt.indexOf(c(i)));s(t,"entered"),f(t,n.class_entered),_(t,n.class_exited),o=t,i=a,n.unobserve_entered&&v(o,i),d(n.callback_enter,t,e,a),r||D(t,n,a)}function q(t){return t.use_native&&"loading"in HTMLImageElement.prototype}function H(t,o,i){t.forEach(function(t){return(a=t).isIntersecting||0<a.intersectionRatio?$(t.target,t,o,i):(e=t.target,n=t,a=o,t=i,void(r(e)||(f(e,a.class_exited),U(e,n,a,t),d(a.callback_exit,e,n,t))));var e,n,a})}function B(e,n){var t;tt&&!q(e)&&(n._observer=new IntersectionObserver(function(t){H(t,e,n)},{root:(t=e).container===document?null:t.container,rootMargin:t.thresholds||t.threshold+"px"}))}function J(t){return Array.prototype.slice.call(t)}function K(t){return t.container.querySelectorAll(t.elements_selector)}function Q(t){return c(t)===ft}function W(t,e){return e=t||K(e),J(e).filter(r)}function X(e,t){var n;(n=K(e),J(n).filter(Q)).forEach(function(t){_(t,e.class_error),i(t)}),t.update()}function t(t,e){var n,a,t=o(t);this._settings=t,this.loadingCount=0,B(t,this),n=t,a=this,Y&&window.addEventListener("online",function(){X(n,a)}),this.update(e)}var Y="undefined"!=typeof window,Z=Y&&!("onscroll"in window)||"undefined"!=typeof navigator&&/(gle|ing|ro)bot|crawl|spider/i.test(navigator.userAgent),tt=Y&&"IntersectionObserver"in window,et=Y&&"classList"in document.createElement("p"),nt=Y&&1<window.devicePixelRatio,at={elements_selector:".lazy",container:Z||Y?document:null,threshold:300,thresholds:null,data_src:"src",data_srcset:"srcset",data_sizes:"sizes",data_bg:"bg",data_bg_hidpi:"bg-hidpi",data_bg_multi:"bg-multi",data_bg_multi_hidpi:"bg-multi-hidpi",data_poster:"poster",class_applied:"applied",class_loading:"litespeed-loading",class_loaded:"litespeed-loaded",class_error:"error",class_entered:"entered",class_exited:"exited",unobserve_completed:!0,unobserve_entered:!1,cancel_on_exit:!0,callback_enter:null,callback_exit:null,callback_applied:null,callback_loading:null,callback_loaded:null,callback_error:null,callback_finish:null,callback_cancel:null,use_native:!1},ot="src",it="srcset",rt="sizes",ct="poster",lt="llOriginalAttrs",st="loading",ut="loaded",dt="applied",ft="error",_t="native",gt="data-",vt="ll-status",bt=[st,ut,dt,ft],pt=[ot],ht=[ot,ct],mt=[ot,it,rt],Et={IMG:function(t,e){h(t,function(t){y(t,mt),O(t,e)}),y(t,mt),O(t,e)},IFRAME:function(t,e){y(t,pt),A(t,ot,l(t,e.data_src))},VIDEO:function(t,e){a(t,function(t){y(t,pt),A(t,ot,l(t,e.data_src))}),y(t,ht),A(t,ct,l(t,e.data_poster)),A(t,ot,l(t,e.data_src)),t.load()}},It=["IMG","IFRAME","VIDEO"],yt={IMG:j,IFRAME:function(t){L(t,pt)},VIDEO:function(t){a(t,function(t){L(t,pt)}),L(t,ht),t.load()}},Lt=["IMG","IFRAME","VIDEO"];return t.prototype={update:function(t){var e,n,a,o=this._settings,i=W(t,o);{if(p(this,i.length),!Z&&tt)return q(o)?(e=o,n=this,i.forEach(function(t){-1!==Lt.indexOf(t.tagName)&&S(t,e,n)}),void p(n,0)):(t=this._observer,o=i,t.disconnect(),a=t,void o.forEach(function(t){a.observe(t)}));this.loadAll(i)}},destroy:function(){this._observer&&this._observer.disconnect(),K(this._settings).forEach(function(t){I(t)}),delete this._observer,delete this._settings,delete this.loadingCount,delete this.toLoadCount},loadAll:function(t){var e=this,n=this._settings;W(t,n).forEach(function(t){v(t,e),D(t,n,e)})},restoreAll:function(){var e=this._settings;K(e).forEach(function(t){P(t,e)})}},t.load=function(t,e){e=o(e);D(t,e)},t.resetStatus=function(t){i(t)},t}),function(t,e){"use strict";function n(){e.body.classList.add("litespeed_lazyloaded")}function a(){console.log("[LiteSpeed] Start Lazy Load"),o=new LazyLoad(Object.assign({},t.lazyLoadOptions||{},{elements_selector:"[data-lazyloaded]",callback_finish:n})),i=function(){o.update()},t.MutationObserver&&new MutationObserver(i).observe(e.documentElement,{childList:!0,subtree:!0,attributes:!0})}var o,i;t.addEventListener?t.addEventListener("load",a,!1):t.attachEvent("onload",a)}(window,document);</script></body></html><!-- Page optimized by LiteSpeed Cache @2026-08-31 06:14:02 --><!-- Page supported by LiteSpeed Cache 7.9 on 2026-08-31 06:14:02 -->

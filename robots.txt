@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /wp-admin/
+Disallow: /cigargusto/
+Disallow: /tag/
+Disallow: /wp-admin/admin-ajax.php
+Sitemap: https://juniortoexpert.com/sitemap_index.xml
+Sitemap: https://juniortoexpert.com/category-sitemap.xml
+Sitemap: https://juniortoexpert.com/page-sitemap.xml
+Sitemap: https://juniortoexpert.com/post-sitemap.xml
