@@ -1,78 +1,89 @@
-<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/main-sitemap.xsl"?>
-<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<?xml version="1.0" encoding="UTF-8"?><urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
-		<loc>/</loc>
+		<loc>https://juniortoexpert.com/</loc>
+		<lastmod>2024-11-27T20:10:58+00:00</lastmod>
+		<image:image>
+			<image:loc>https://juniortoexpert.com/wp-content/uploads/juniortoexpert.jpeg</image:loc>
+		</image:image>
 	</url>
 	<url>
-		<loc>/de/</loc>
+		<loc>https://juniortoexpert.com/de/</loc>
 		<lastmod>2024-05-26T17:16:42+00:00</lastmod>
 		<image:image>
-			<image:loc>/wp-content/uploads/juniortoexpert.jpeg</image:loc>
+			<image:loc>https://juniortoexpert.com/wp-content/uploads/juniortoexpert.jpeg</image:loc>
 		</image:image>
 	</url>
 	<url>
-		<loc>/ru/</loc>
-		<lastmod>2024-11-27T20:10:08+00:00</lastmod>
-		<image:image>
-			<image:loc>/wp-content/uploads/juniortoexpert.jpeg</image:loc>
-		</image:image>
-	</url>
-	<url>
-		<loc>/es/</loc>
-		<lastmod>2024-11-27T20:10:34+00:00</lastmod>
-		<image:image>
-			<image:loc>/wp-content/uploads/juniortoexpert.jpeg</image:loc>
-		</image:image>
-	</url>
-	<url>
-		<loc>/fr/</loc>
+		<loc>https://juniortoexpert.com/fr/</loc>
 		<lastmod>2024-11-27T20:51:29+00:00</lastmod>
 		<image:image>
-			<image:loc>/wp-content/uploads/juniortoexpert.jpeg</image:loc>
+			<image:loc>https://juniortoexpert.com/wp-content/uploads/juniortoexpert.jpeg</image:loc>
 		</image:image>
 	</url>
 	<url>
-		<loc>/fr/compteur-de-mots/</loc>
+		<loc>https://juniortoexpert.com/fr/compteur-de-mots/</loc>
 		<lastmod>2025-12-14T20:14:09+00:00</lastmod>
 	</url>
 	<url>
-		<loc>/de/worter-zahlen/</loc>
+		<loc>https://juniortoexpert.com/de/worter-zahlen/</loc>
 		<lastmod>2025-12-14T20:14:15+00:00</lastmod>
 	</url>
 	<url>
-		<loc>/ru/keyword-counter-ru/</loc>
+		<loc>https://juniortoexpert.com/ru/keyword-counter-ru/</loc>
 		<lastmod>2025-12-14T20:16:07+00:00</lastmod>
 	</url>
 	<url>
-		<loc>/en/structured-data-generator-json-ld/</loc>
-		<lastmod>2025-12-14T20:33:26+00:00</lastmod>
-	</url>
-	<url>
-		<loc>/tr/yapilandirilmis-veri-olusturucu/</loc>
+		<loc>https://juniortoexpert.com/tr/yapilandirilmis-veri-olusturucu/</loc>
 		<lastmod>2025-12-14T20:33:40+00:00</lastmod>
 	</url>
 	<url>
-		<loc>/tr/kelime-sayaci/</loc>
+		<loc>https://juniortoexpert.com/tr/kelime-sayaci/</loc>
 		<lastmod>2026-01-17T20:20:26+00:00</lastmod>
 	</url>
 	<url>
-		<loc>/en/html-beautifier/</loc>
-		<lastmod>2026-01-17T21:53:47+00:00</lastmod>
-	</url>
-	<url>
-		<loc>/tr/hmtl-beautifer/</loc>
+		<loc>https://juniortoexpert.com/tr/hmtl-beautifer/</loc>
 		<lastmod>2026-04-02T11:55:12+00:00</lastmod>
 	</url>
 	<url>
-		<loc>/tr/</loc>
+		<loc>https://juniortoexpert.com/tr/</loc>
 		<lastmod>2026-04-30T18:17:20+00:00</lastmod>
 		<image:image>
-			<image:loc>/wp-content/uploads/juniortoexpert.jpeg</image:loc>
+			<image:loc>https://juniortoexpert.com/wp-content/uploads/juniortoexpert.jpeg</image:loc>
 		</image:image>
 	</url>
 	<url>
-		<loc>/en/keyword-counter/</loc>
-		<lastmod>2026-05-22T01:01:15+00:00</lastmod>
+		<loc>https://juniortoexpert.com/en/keyword-counter/</loc>
+		<lastmod>2026-09-01T17:45:49+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://juniortoexpert.com/en/html-beautifier/</loc>
+		<lastmod>2026-09-01T17:46:16+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://juniortoexpert.com/en/structured-data-generator-json-ld/</loc>
+		<lastmod>2026-09-01T19:39:44+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://juniortoexpert.com/ru/</loc>
+		<lastmod>2026-09-11T14:38:16+00:00</lastmod>
+		<image:image>
+			<image:loc>https://juniortoexpert.com/wp-content/uploads/juniortoexpert.jpeg</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://juniortoexpert.com/es/</loc>
+		<lastmod>2026-09-11T14:39:57+00:00</lastmod>
+		<image:image>
+			<image:loc>https://juniortoexpert.com/wp-content/uploads/juniortoexpert.jpeg</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://juniortoexpert.com/terms-of-use/</loc>
+		<lastmod>2026-09-20T14:02:06+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://juniortoexpert.com/privacy-policy/</loc>
+		<lastmod>2026-09-20T14:03:03+00:00</lastmod>
 	</url>
 </urlset>
 <!-- XML Sitemap generated by Yoast SEO -->
