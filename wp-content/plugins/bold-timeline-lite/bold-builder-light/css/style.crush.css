@@ -2,7 +2,7 @@
 /* ICON FONTS */
 @font-face {
     font-family: 'bold-builder';
-    src: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.ttf?kjfbneff) format('truetype'),url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.woff?kjfbneff) format('woff'),url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.svg?kjfbneff#bold-builder) format('svg');
+    src: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.ttf?kjfbneff) format('truetype'),url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.woff?kjfbneff) format('woff'),url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.svg?kjfbneff#bold-builder) format('svg');
     font-weight: normal;
     font-style: normal;
     }
@@ -10,8 +10,8 @@
 /*  7-stroke (http://themes-pixeden.com/font-demos/7-stroke/index.html) */
 @font-face {
     font-family: 'Icon7Stroke';
-    src: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.eot?d7yf1v);
-    src: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.eot#iefixd7yf1v) format('embedded-opentype'),url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.woff?d7yf1v) format('woff'),url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.ttf?d7yf1v) format('truetype'),url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.svg?d7yf1v#Pe-icon-7-stroke) format('svg');
+    src: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.eot?d7yf1v);
+    src: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.eot#iefixd7yf1v) format('embedded-opentype'),url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.woff?d7yf1v) format('woff'),url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.ttf?d7yf1v) format('truetype'),url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.svg?d7yf1v#Pe-icon-7-stroke) format('svg');
     font-weight: normal;
     font-style: normal;
     }
@@ -20,8 +20,8 @@
 /* New FontAwesome 6 icons added */
 @font-face {
     font-family: 'FontAwesome5Regular';
-    src: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.ttf?v=1.0.0);
-    src: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.ttf?v=1.0.0) format('truetype'),url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.woff2?v=1.0.0) format('woff2');
+    src: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.ttf?v=1.0.0);
+    src: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.ttf?v=1.0.0) format('truetype'),url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.woff2?v=1.0.0) format('woff2');
     font-weight: normal;
     font-style: normal;
     }
@@ -30,8 +30,8 @@
 /* New FontAwesome 6 icons added */
 @font-face {
     font-family: 'FontAwesome5Solid';
-    src: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.ttf?v=1.0.0);
-    src: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.ttf?v=1.0.0) format('truetype'),url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.woff2?v=1.0.0) format('woff2');
+    src: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.ttf?v=1.0.0);
+    src: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.ttf?v=1.0.0) format('truetype'),url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.woff2?v=1.0.0) format('woff2');
     font-weight: normal;
     font-style: normal;
     }
@@ -40,8 +40,8 @@
 /* New FontAwesome 6 icons added */
 @font-face {
     font-family: 'FontAwesome5Brands';
-    src: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.ttf?v=1.0.0);
-    src: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.ttf?v=1.0.0) format('truetype'),url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.woff2?v=1.0.0) format('woff2');
+    src: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.ttf?v=1.0.0);
+    src: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.ttf?v=1.0.0) format('truetype'),url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.woff2?v=1.0.0) format('woff2');
     font-weight: normal;
     font-style: normal;
     }
@@ -1557,7 +1557,7 @@
     float: left;
     outline: 3px solid #eee;
     outline-offset: -3px;
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/img/ajax-loader.gif);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/img/ajax-loader.gif);
     background-position: center;
     background-repeat: no-repeat;
     }
@@ -2775,7 +2775,7 @@ ul.menu .bt_bb_iconpicker .bt_bb_iconpicker_select {
     height: 0;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width1"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/boxed-1200.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/boxed-1200.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width1"]:after {
@@ -2790,23 +2790,23 @@ ul.menu .bt_bb_iconpicker .bt_bb_iconpicker_select {
     font-weight: 600;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width2"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/left-wide-1200.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/left-wide-1200.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width3"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/left-wide-content-wide-1200.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/left-wide-content-wide-1200.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width4"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-wide-1200.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-wide-1200.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width5"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-wide-content-wide-1200.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-wide-content-wide-1200.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width6"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-left-wide-1200.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-left-wide-1200.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width7"] {
@@ -2814,11 +2814,11 @@ ul.menu .bt_bb_iconpicker .bt_bb_iconpicker_select {
     padding-bottom: 6em !important;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width7"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-left-wide-content-wide-1200.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-left-wide-content-wide-1200.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width8"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/boxed-1400.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/boxed-1400.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width8"]:after {
@@ -2833,30 +2833,30 @@ ul.menu .bt_bb_iconpicker .bt_bb_iconpicker_select {
     font-weight: 600;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width9"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/left-wide-1400.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/left-wide-1400.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width10"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/left-wide-content-wide-1400.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/left-wide-content-wide-1400.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width11"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-wide-1400.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-wide-1400.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width12"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-wide-content-wide-1200.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-wide-content-wide-1200.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width13"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-left-wide-1400.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-left-wide-1400.png);
     padding-bottom: 33%;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width14"] {
     margin-right: 2em;
     }
 #bt_bb_dialog .bt_bb_dialog_content [data-param_name="row_width"][data-type="radio"] label[for="bt_bb_row_row_width14"]:before {
-    background-image: url(/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-left-wide-content-wide-1400.png);
+    background-image: url(https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/row_layout/right-left-wide-content-wide-1400.png);
     padding-bottom: 33%;
     }
 

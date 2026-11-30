@@ -2,9 +2,9 @@
 @font-face {
     font-family: 'bold-builder';
     src:
-        url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.ttf?kjfbneff') format('truetype'),
-        url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.woff?kjfbneff') format('woff'),
-        url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.svg?kjfbneff#bold-builder') format('svg');
+        url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.ttf?kjfbneff') format('truetype'),
+        url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.woff?kjfbneff') format('woff'),
+        url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/bold-builder.svg?kjfbneff#bold-builder') format('svg');
     font-weight: normal;
     font-style: normal;
 }
@@ -12,11 +12,11 @@
 /*  7-stroke (http://themes-pixeden.com/font-demos/7-stroke/index.html) */
 @font-face {
     font-family: 'Icon7Stroke';
-    src:url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.eot?d7yf1v');
-    src:url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.eot#iefixd7yf1v') format('embedded-opentype'),
-    url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.woff?d7yf1v') format('woff'),
-    url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.ttf?d7yf1v') format('truetype'),
-    url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.svg?d7yf1v#Pe-icon-7-stroke') format('svg');
+    src:url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.eot?d7yf1v');
+    src:url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.eot#iefixd7yf1v') format('embedded-opentype'),
+    url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.woff?d7yf1v') format('woff'),
+    url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.ttf?d7yf1v') format('truetype'),
+    url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/Pe-icon-7-stroke.svg?d7yf1v#Pe-icon-7-stroke') format('svg');
     font-weight: normal;
     font-style: normal;
 }   
@@ -25,10 +25,10 @@
 
 @font-face {
   font-family: 'FontAwesome5Regular';
-  src: url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.ttf?v=1.0.0');
-  src: url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.ttf?v=1.0.0') format('truetype'), 
-  url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.woff?v=1.0.0') format('woff'), 
-  url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.otf?v=1.0.0')  format('opentype');
+  src: url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.ttf?v=1.0.0');
+  src: url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.ttf?v=1.0.0') format('truetype'), 
+  url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.woff?v=1.0.0') format('woff'), 
+  url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Regular.otf?v=1.0.0')  format('opentype');
   font-weight: normal;
   font-style: normal;
 }    
@@ -37,10 +37,10 @@
 
 @font-face {
   font-family: 'FontAwesome5Solid';
-  src: url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.ttf?v=1.0.0');
-  src: url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.ttf?v=1.0.0') format('truetype'), 
-  url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.woff?v=1.0.0') format('woff'), 
-  url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.otf?v=1.0.0')  format('opentype');
+  src: url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.ttf?v=1.0.0');
+  src: url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.ttf?v=1.0.0') format('truetype'), 
+  url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.woff?v=1.0.0') format('woff'), 
+  url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Solid.otf?v=1.0.0')  format('opentype');
   font-weight: normal;
   font-style: normal;
 }    
@@ -49,10 +49,10 @@
 
 @font-face {
   font-family: 'FontAwesome5Brands';
-  src: url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.ttf?v=1.0.0');
-  src: url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.ttf?v=1.0.0') format('truetype'), 
-  url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.woff?v=1.0.0') format('woff'), 
-  url('/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.otf?v=1.0.0')  format('opentype');
+  src: url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.ttf?v=1.0.0');
+  src: url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.ttf?v=1.0.0') format('truetype'), 
+  url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.woff?v=1.0.0') format('woff'), 
+  url('https://juniortoexpert.com/wp-content/plugins/bold-timeline-lite/bold-builder-light/fonts/FontAwesome5Brands.otf?v=1.0.0')  format('opentype');
   font-weight: normal;
   font-style: normal;
 }   
