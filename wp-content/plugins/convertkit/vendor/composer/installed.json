@@ -1,0 +1,77 @@
+{
+    "packages": [
+        {
+            "name": "convertkit/convertkit-wordpress-libraries",
+            "version": "2.9.0",
+            "version_normalized": "2.9.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/convertkit/convertkit-wordpress-libraries.git",
+                "reference": "7e1cb274e0cfcee90a12008777da562e9e96c471"
+            },
+            "require-dev": {
+                "lucatume/wp-browser": "^3.0 || ^4.0",
+                "php-webdriver/webdriver": "^1.0",
+                "phpstan/phpstan": "^1.0 || ^2.0",
+                "szepeviktor/phpstan-wordpress": "^1.0 || ^2.0",
+                "wp-coding-standards/wpcs": "^3.0.0"
+            },
+            "time": "2026-12-09T13:07:33+00:00",
+            "type": "library",
+            "installation-source": "source",
+            "scripts": {
+                "phpcs": [
+                    "vendor/bin/phpcs ./ -s -v"
+                ],
+                "phpcbf": [
+                    "vendor/bin/phpcbf ./ -s -v"
+                ],
+                "phpcs-tests": [
+                    "vendor/bin/phpcs ./tests --standard=phpcs.tests.xml -s -v"
+                ],
+                "phpcbf-tests": [
+                    "vendor/bin/phpcbf ./tests --standard=phpcs.tests.xml -s -v"
+                ],
+                "phpstan": [
+                    "vendor/bin/phpstan analyse --memory-limit=1250M"
+                ],
+                "coding-standards": [
+                    "vendor/bin/phpcs ./ -s -v"
+                ],
+                "fix-coding-standards": [
+                    "vendor/bin/phpcbf ./ -s -v"
+                ],
+                "coding-standards-on-tests": [
+                    "vendor/bin/phpcs ./tests --standard=phpcs.tests.xml -s -v"
+                ],
+                "fix-coding-standards-on-tests": [
+                    "vendor/bin/phpcbf ./tests --standard=phpcs.tests.xml -s -v"
+                ],
+                "static-analysis": [
+                    "vendor/bin/phpstan analyse --memory-limit=1250M"
+                ],
+                "test": [
+                    "vendor/bin/codecept build @no_additional_args",
+                    "vendor/bin/codecept run EndToEnd @additional_args --fail-fast"
+                ],
+                "test-integration": [
+                    "vendor/bin/codecept build @no_additional_args",
+                    "vendor/bin/codecept run Integration @additional_args --fail-fast"
+                ]
+            },
+            "license": [
+                "GPLv3"
+            ],
+            "authors": [
+                {
+                    "name": "Kit",
+                    "email": "support@kit.com"
+                }
+            ],
+            "description": "WordPress API, Resource and Review Request classes for use in Kit WordPress Plugins",
+            "install-path": "../convertkit/convertkit-wordpress-libraries"
+        }
+    ],
+    "dev": false,
+    "dev-package-names": []
+}
